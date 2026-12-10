@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ÉTAPE 1 : Mettre le prénom de l'élève -->
+  <title>Vœux de Noël • Nilsi Noël </title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       1. PALETTE DE COULEURS (À PERSONNALISER PAR L'ÉLÈVE EN CSS)
+       ===================================================================== */
+    :root {
+      --fond-haut: #1b3369;
+      --fond-bas: #0a101a;
+      --couleur-titre: #ffd32a;
+      
+      /* Couleurs des boules 3D du sapin */
+      --boule-1: #ececec; /* Rouge */
+      --boule-2: #164da0; /* Or */
+      --boule-3: #9fa3a7; /* Bleu */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top, var(--fond-haut) 0%, var(--fond-bas) 100%);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Flocons de neige */
+    .flocon {
+      position: fixed;
+      top: -15px;
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      animation: chute linear infinite;
+      z-index: 10;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    }
+    @keyframes chute {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Carte principale */
+    .carte {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 28px;
+      padding: 24px 16px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.5rem;
+      color: var(--couleur-titre);
+      text-shadow: 0 2px 12px rgba(255, 211, 42, 0.35);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: #f1f2f6;
+      line-height: 1.45;
+      margin-bottom: 22px;
+      padding: 0 10px;
+      word-wrap: break-word;
+    }
+
+    /* --- SCÈNE DU SAPIN + TRAIN EN ORBITE 3D --- */
+    .scene-container {
+      position: relative;
+      width: 280px;
+      height: 325px;
+      margin: 0 auto;
+    }
+
+    .sapin-svg {
+      position: relative;
+      z-index: 2;
+      width: 260px;
+      height: auto;
+      cursor: pointer;
+      overflow: visible;
+      filter: drop-shadow(0 15px 20px rgba(0,0,0,0.5));
+    }
+
+    /* Voie ferrée ovale au pied du sapin */
+    .rails {
+      position: absolute;
+      bottom: 14px;
+      left: 10px;
+      width: 260px;
+      height: 54px;
+      border: 3px dashed rgba(255, 211, 42, 0.45);
+      border-radius: 50%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Wagons du train */
+    .wagon {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      font-size: 26px;
+      user-select: none;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    /* Boules 3D */
+    .boule-3d {
+      transition: filter 0.3s ease;
+    }
+    .boules-allumees .boule-3d {
+      filter: drop-shadow(0 0 8px #ffffff) brightness(1.3);
+    }
+
+    /* --- LUEUR DES GUIRLANDES --- */
+    .guirlande {
+      transition: stroke-width 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+    }
+    /* Guirlande blanche allumée */
+    .guirlandes-allumees .guirlande-blanche {
+      opacity: 1;
+      filter: drop-shadow(0 0 5px #ffffff) drop-shadow(0 0 10px #ffffff) brightness(1.3);
+      animation: lueurBlanche 1.6s ease-in-out infinite alternate;
+    }
+    /* Guirlande bleue allumée */
+    .guirlandes-allumees .guirlande-bleue {
+      opacity: 1;
+      filter: drop-shadow(0 0 5px #4da6ff) drop-shadow(0 0 10px #4da6ff) brightness(1.3);
+      animation: lueurBleue 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes lueurBlanche {
+      from { filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 6px #ffffff) brightness(1.15); }
+      to   { filter: drop-shadow(0 0 7px #ffffff) drop-shadow(0 0 14px #ffffff) brightness(1.45); }
+    }
+    @keyframes lueurBleue {
+      from { filter: drop-shadow(0 0 3px #4da6ff) drop-shadow(0 0 6px #4da6ff) brightness(1.15); }
+      to   { filter: drop-shadow(0 0 7px #4da6ff) drop-shadow(0 0 14px #4da6ff) brightness(1.45); }
+    }
+
+    /* --- GRAND HALO LUMINEUX & LOGO SAINT-JOSEPH --- */
+    .halo-lumiere {
+      transform-origin: 130px 18px;
+      opacity: 0.48;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      animation: respirerHalo 3.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes respirerHalo {
+      from { transform: scale(0.95); opacity: 0.4; }
+      to { transform: scale(1.08); opacity: 0.6; }
+    }
+
+    .mode-etincelant .halo-lumiere {
+      opacity: 0.95;
+      animation: rayonnerFort 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes rayonnerFort {
+      from { transform: scale(1.05); opacity: 0.8; }
+      to { transform: scale(1.25); opacity: 1; }
+    }
+
+    .etoile-groupe { cursor: pointer; }
+    
+    /* Animation douce au repos */
+    .etoile-logo {
+      transform-origin: 130px 20px;
+      animation: scintillerDoux 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes scintillerDoux {
+      from { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 211, 42, 0.6)); }
+      to { transform: scale(1.05); filter: drop-shadow(0 0 16px #ffd32a); }
+    }
+
+    /* Animation active : brille et change de couleurs */
+    .mode-etincelant .etoile-logo {
+      animation: brillerCouleurs 2.2s linear infinite;
+    }
+    @keyframes brillerCouleurs {
+      0%   { transform: scale(1.05); filter: hue-rotate(0deg) brightness(1.2) drop-shadow(0 0 15px #ffd32a); }
+      33%  { transform: scale(1.14); filter: hue-rotate(110deg) brightness(1.35) drop-shadow(0 0 24px #00f2fe); }
+      66%  { transform: scale(1.08); filter: hue-rotate(240deg) brightness(1.35) drop-shadow(0 0 24px #ff758c); }
+      100% { transform: scale(1.05); filter: hue-rotate(360deg) brightness(1.2) drop-shadow(0 0 15px #ffd32a); }
+    }
+
+    /* Boutons */
+    .boutons {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #e55039, #c23616);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: translateY(-2px); }
+    button.btn-secondaire {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    button.actif {
+      background: linear-gradient(135deg, #f7b731, #fa8231);
+      color: #1e272e;
+      font-weight: 700;
+      border: none;
+    }
+
+    /* --- LECTEUR DE MUSIQUE (ON/OFF + VOLUME + TEMPS + CHANGER DE PISTE) --- */
+    .musique {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .musique-ligne {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .musique input[type="range"] {
+      width: 110px;
+      cursor: pointer;
+      accent-color: var(--couleur-titre);
+    }
+    .musique .icone-volume {
+      font-size: 1rem;
+      user-select: none;
+    }
+    .titre-piste {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--couleur-titre);
+      max-width: 200px;
+    }
+
+    /* Barre de progression de la musique */
+    .progression {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 320px;
+    }
+    .progression input[type="range"] {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+    }
+    .temps {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.8);
+      font-variant-numeric: tabular-nums;
+      min-width: 34px;
+    }
+
+    /* --- DÉCOMPTE JUSQU'À NOËL --- */
+    .decompte {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0 4px;
+    }
+    .decompte .bloc {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 8px 4px;
+      min-width: 64px;
+    }
+    .decompte .chiffre {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--couleur-titre);
+      text-shadow: 0 0 10px rgba(255, 211, 42, 0.4);
+      font-variant-numeric: tabular-nums;
+    }
+    .decompte .libelle {
+      font-size: 0.65rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .decompte-titre {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #f1f2f6;
+    }
+    .decompte-fin {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 1.6rem;
+      color: var(--couleur-titre);
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="neige"></div>
+
+  <!-- MUSIQUE (en boucle) : les sources sont ajoutées par le JavaScript selon la piste choisie -->
+  <audio id="musique" loop preload="auto"></audio>
+
+  <div class="carte">
+    
+    <!-- 1. VŒUX PERSONNALISÉS -->
+    <h1>Joyeux Noël !</h1>
+    <p class="message">
+      <strong>Nilsi Neegy</strong> vous souhaite tout le bonheur d'hazebrouck city et adresses ses scincères condoleances a la famille de Jeremy Bana Owana !
+    </p>
+
+    <!-- 2. SCÈNE : SAPIN RÉALISTE + LOGO D'ORIGINE + TRAIN 3D -->
+    <div class="scene-container" id="scene">
+      
+      <div class="rails"></div>
+
+      <svg id="sapin" class="sapin-svg" viewBox="0 0 260 310">
+        <defs>
+          <linearGradient id="brancheBas" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#1e6b43" />
+            <stop offset="50%" stop-color="#11472b" />
+            <stop offset="100%" stop-color="#082918" />
+          </linearGradient>
+          <linearGradient id="brancheMilieu" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#278554" />
+            <stop offset="55%" stop-color="#155735" />
+            <stop offset="100%" stop-color="#0b3620" />
+          </linearGradient>
+          <linearGradient id="brancheHaut" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#32a86b" />
+            <stop offset="60%" stop-color="#1c6e43" />
+            <stop offset="100%" stop-color="#0e4227" />
+          </linearGradient>
+          <radialGradient id="reflet3D" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+            <stop offset="30%" stop-color="#ffffff" stop-opacity="0.15" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.45" />
+          </radialGradient>
+          <linearGradient id="troncBois" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5d4037" />
+            <stop offset="100%" stop-color="#2e1d18" />
+          </linearGradient>
+
+          <!-- HALO RADIAL DOUX ET CHALEUREUX QUI RAYONNE SUR LE SAPIN -->
+          <radialGradient id="haloEtoile" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+            <stop offset="22%" stop-color="#ffd32a" stop-opacity="0.55" />
+            <stop offset="55%" stop-color="#f6b93b" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ffd32a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Ombre portée au sol -->
+        <ellipse cx="130" cy="288" rx="80" ry="11" fill="rgba(0,0,0,0.5)" />
+        <!-- Tronc -->
+        <rect x="115" y="248" width="30" height="40" rx="4" fill="url(#troncBois)" />
+
+        <!-- Branches du sapin (clic = allumer les boules) -->
+        <g onclick="toggleBoules()">
+          <path d="M130 175 L28 256 Q75 270 130 258 Q185 270 232 256 Z" fill="url(#brancheBas)" />
+          <path d="M130 125 L42 206 Q85 220 130 208 Q175 220 218 206 Z" fill="url(#brancheMilieu)" />
+          <path d="M130 80 L60 154 Q95 166 130 156 Q165 166 200 154 Z" fill="url(#brancheHaut)" />
+          <path d="M130 48 L78 106 Q105 116 130 108 Q155 116 182 106 Z" fill="url(#brancheHaut)" />
+
+          <!-- Guirlande blanche / bleue (classes utilisées pour la lueur) -->
+          <path class="guirlande guirlande-blanche" d="M88 95 Q135 112 175 98" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="3,4" opacity="0.9" />
+          <path class="guirlande guirlande-bleue" d="M65 148 Q130 172 195 150" fill="none" stroke="#4da6ff" stroke-width="2.5" stroke-dasharray="3,4" opacity="0.9" />
+          <path class="guirlande guirlande-blanche" d="M48 200 Q130 228 212 202" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="3,4" opacity="0.9" />
+          <path class="guirlande guirlande-bleue" d="M38 248 Q130 274 222 248" fill="none" stroke="#4da6ff" stroke-width="3" stroke-dasharray="3,4" opacity="0.9" />
+
+          <!-- Boules 3D -->
+          <g class="boule-3d"><circle cx="108" cy="90" r="8" fill="var(--boule-1)" /><circle cx="108" cy="90" r="8" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="152" cy="94" r="8" fill="var(--boule-2)" /><circle cx="152" cy="94" r="8" fill="url(#reflet3D)" /></g>
+          
+          <g class="boule-3d"><circle cx="88" cy="142" r="9.5" fill="var(--boule-3)" /><circle cx="88" cy="142" r="9.5" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="132" cy="138" r="9.5" fill="var(--boule-1)" /><circle cx="132" cy="138" r="9.5" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="172" cy="146" r="9.5" fill="var(--boule-2)" /><circle cx="172" cy="146" r="9.5" fill="url(#reflet3D)" /></g>
+
+          <g class="boule-3d"><circle cx="74" cy="194" r="11" fill="var(--boule-2)" /><circle cx="74" cy="194" r="11" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="115" cy="190" r="11" fill="var(--boule-3)" /><circle cx="115" cy="190" r="11" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="155" cy="196" r="11" fill="var(--boule-1)" /><circle cx="155" cy="196" r="11" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="190" cy="192" r="10" fill="var(--boule-3)" /><circle cx="190" cy="192" r="10" fill="url(#reflet3D)" /></g>
+
+          <g class="boule-3d"><circle cx="62" cy="242" r="12" fill="var(--boule-1)" /><circle cx="62" cy="242" r="12" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="105" cy="246" r="12" fill="var(--boule-2)" /><circle cx="105" cy="246" r="12" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="152" cy="244" r="12" fill="var(--boule-3)" /><circle cx="152" cy="244" r="12" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="198" cy="240" r="12" fill="var(--boule-2)" /><circle cx="198" cy="240" r="12" fill="url(#reflet3D)" /></g>
+        </g>
+
+        <!-- LOGO D'ORIGINE + GRAND HALO LUMINEUX -->
+        <g id="groupe-etoile" class="etoile-groupe" onclick="activerEtoile()">
+          <!-- Grand halo doux qui rayonne largement sur le sapin -->
+          <circle class="halo-lumiere" cx="130" cy="18" r="140" fill="url(#haloEtoile)" />
+          
+          <!-- Vérifie sur GitHub si ton nouveau fichier détouré finit par .png ou .jpg -->
+          <g class="etoile-logo">
+            <image 
+              href="https://mverquin-stjo.github.io/snt_test_noel/LOGO_SaintJOSEPH.jpg" 
+              x="82" y="-12" width="96" height="62" 
+              preserveAspectRatio="xMidYMid meet" />
+          </g>
+        </g>
+      </svg>
+
+    </div>
+
+    <!-- 3. BOUTONS INTERACTIFS -->
+    <div class="boutons">
+      <button onclick="toggleBoules()">✨ Boules</button>
+      <button id="btn-guirlandes" class="btn-secondaire" onclick="toggleGuirlandes()">💡 Guirlandes</button>
+      <button id="btn-etoile" class="btn-secondaire" onclick="activerEtoile()">⭐ Étoile</button>
+      <button id="btn-train" class="btn-secondaire actif" onclick="toggleTrain()">🚂 Train en marche</button>
+    </div>
+
+    <!-- LECTEUR DE MUSIQUE : ON/OFF + volume + temps + changer de musique -->
+    <div class="musique">
+      <div class="musique-ligne">
+        <button id="btn-musique" class="btn-secondaire" onclick="toggleMusique()">🔇 Musique : OFF</button>
+        <span class="icone-volume">🔊</span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5" aria-label="Volume">
+      </div>
+
+      <!-- 2ème barre : avancer / reculer dans la musique -->
+      <div class="progression">
+        <span class="temps" id="temps-actuel">0:00</span>
+        <input type="range" id="progression" min="0" max="100" step="0.1" value="0" aria-label="Position dans la musique">
+        <span class="temps" id="temps-total">0:00</span>
+      </div>
+
+      <div class="musique-ligne">
+        <button id="btn-changer" class="btn-secondaire" onclick="changerMusique()">⏭️ Changer de musique</button>
+      </div>
+      <div class="titre-piste" id="titre-piste">🎶 ...</div>
+    </div>
+
+    <!-- DÉCOMPTE JUSQU'À NOËL -->
+    <p class="decompte-titre">🎄 Plus que...</p>
+    <div class="decompte" id="decompte">
+      <div class="bloc"><span class="chiffre" id="d-jours">--</span><span class="libelle">Jours</span></div>
+      <div class="bloc"><span class="chiffre" id="d-heures">--</span><span class="libelle">Heures</span></div>
+      <div class="bloc"><span class="chiffre" id="d-minutes">--</span><span class="libelle">Min</span></div>
+      <div class="bloc"><span class="chiffre" id="d-secondes">--</span><span class="libelle">Sec</span></div>
+    </div>
+
+    <!-- 4. SIGNATURE UNIQUE EN BAS -->
+    <footer>Projet SNT • Lycée Saint-Joseph Hazebrouck • 2GT</footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+       2. PERSONNALISATION DU TRAIN THÉMATIQUE (À MODIFIER PAR L'ÉLÈVE)
+       Exemples :
+       - Père Noël : ["🚗", "🎤", "🔱", "🕊️", "⌚"]
+       - Super Mario : ["🏎️", "🍄", "⭐", "🪙", "🐢"]
+       - Harry Potter : ["🚂", "⚡", "🦉", "🪄", "🧹"]
+       - Donkey Kong : ["🛒", "🦍", "🍌", "🛢️", "🌴"]
+       ===================================================================== */
+    const convoiTrain = ["🚗", "🎤", "🔱", "🕊️", "⌚"];
+    
+    let vitesseTrain = 0.025; 
+    let trainEnMarche = true;
+    let angleTrain = 0;
+
+    const scene = document.getElementById('scene');
+    const elementsWagons = [];
+
+    convoiTrain.forEach((symbole) => {
+      const div = document.createElement('div');
+      div.className = 'wagon';
+      div.textContent = symbole;
+      scene.appendChild(div);
+      elementsWagons.push(div);
+    });
+
+    function animerTrain() {
+      if (trainEnMarche) {
+        angleTrain += vitesseTrain;
+      }
+
+      elementsWagons.forEach((wagon, index) => {
+        const angleWagon = angleTrain - (index * 0.32);
+        const rayonX = 122;
+        const rayonY = 22;
+        
+        const x = Math.cos(angleWagon) * rayonX;
+        const y = Math.sin(angleWagon) * rayonY;
+
+        wagon.style.transform = `translate(calc(-50% + ${x}px), ${y}px)`;
+
+        if (Math.sin(angleWagon) > 0) {
+          wagon.style.zIndex = 3;
+          wagon.style.opacity = 1;
+          wagon.style.fontSize = "28px";
+        } else {
+          wagon.style.zIndex = 1;
+          wagon.style.opacity = 0.55;
+          wagon.style.fontSize = "21px";
+        }
+      });
+
+      requestAnimationFrame(animerTrain);
+    }
+
+    function toggleTrain() {
+      const bouton = document.getElementById('btn-train');
+      trainEnMarche = !trainEnMarche;
+      bouton.classList.toggle('actif', trainEnMarche);
+      bouton.textContent = trainEnMarche ? "🚂 Train en marche" : "⏸️ Train arrêté";
+    }
+
+    function toggleBoules() {
+      document.getElementById('sapin').classList.toggle('boules-allumees');
+    }
+
+    /* Allume / éteint la lueur des guirlandes */
+    function toggleGuirlandes() {
+      const sapin = document.getElementById('sapin');
+      const bouton = document.getElementById('btn-guirlandes');
+      const allumees = sapin.classList.toggle('guirlandes-allumees');
+      bouton.classList.toggle('actif', allumees);
+    }
+
+    let etoileActive = false;
+    function activerEtoile() {
+      const groupeEtoile = document.getElementById('groupe-etoile');
+      const bouton = document.getElementById('btn-etoile');
+      etoileActive = !etoileActive;
+      groupeEtoile.classList.toggle('mode-etincelant', etoileActive);
+      bouton.classList.toggle('actif', etoileActive);
+    }
+
+    /* =====================================================================
+       MUSIQUES : liste des pistes (À MODIFIER SI TES FICHIERS ONT UN AUTRE NOM)
+       - "fichier" = chemin SANS l'extension (le navigateur teste mp3, wav, ogg...)
+       ===================================================================== */
+    const pistes = [
+      { nom: "Luigisman",               fichier: "Musique/luigisman_lcn0cb72" },
+      { nom: "Werenoi - L'addition V2", fichier: "Musique/werenoi_addition_v2" }
+    ];
+
+    const formatsAudio = [
+      { ext: "mp3",  type: "audio/mpeg" },
+      { ext: "wav",  type: "audio/wav"  },
+      { ext: "ogg",  type: "audio/ogg"  },
+      { ext: "m4a",  type: "audio/mp4"  },
+      { ext: "flac", type: "audio/flac" }
+    ];
+
+    const musique = document.getElementById('musique');
+    const btnMusique = document.getElementById('btn-musique');
+    const curseurVolume = document.getElementById('volume');
+    const titrePiste = document.getElementById('titre-piste');
+    const barreProgression = document.getElementById('progression');
+    const tempsActuel = document.getElementById('temps-actuel');
+    const tempsTotal = document.getElementById('temps-total');
+    let pisteActuelle = 0;
+    let glisseProgression = false; // vrai quand on déplace la barre avec la souris/le doigt
+
+    musique.loop = true;                       // la piste se répète en boucle
+    musique.volume = curseurVolume.value;      // volume de départ (0.5 = 50 %)
+
+    // Transforme des secondes en "m:ss" (ex : 195 -> "3:15")
+    function formaterTemps(secondes) {
+      if (!isFinite(secondes) || secondes < 0) return "0:00";
+      const m = Math.floor(secondes / 60);
+      const s = Math.floor(secondes % 60);
+      return m + ":" + String(s).padStart(2, '0');
+    }
+
+    // Charge une piste : on remplace les sources de la balise <audio>
+    function chargerPiste(index) {
+      pisteActuelle = index;
+      const piste = pistes[index];
+
+      musique.innerHTML = '';
+      formatsAudio.forEach((f) => {
+        const source = document.createElement('source');
+        source.src = piste.fichier + '.' + f.ext;
+        source.type = f.type;
+        musique.appendChild(source);
+      });
+      musique.load();
+
+      titrePiste.textContent = "🎶 " + piste.nom;
+
+      // Remise à zéro de la barre de progression
+      barreProgression.value = 0;
+      tempsActuel.textContent = "0:00";
+      tempsTotal.textContent = "0:00";
+    }
+
+    // Bouton "Changer de musique" : passe à la piste suivante
+    // (si la musique jouait, la nouvelle piste démarre toute seule)
+    function changerMusique() {
+      const jouait = !musique.paused;
+      chargerPiste((pisteActuelle + 1) % pistes.length);
+      if (jouait) {
+        musique.play().catch(() => {});
+      }
+    }
+
+    function majBoutonMusique() {
+      const enCours = !musique.paused;
+      btnMusique.classList.toggle('actif', enCours);
+      btnMusique.textContent = enCours ? "🎵 Musique : ON" : "🔇 Musique : OFF";
+    }
+
+    function toggleMusique() {
+      if (musique.paused) {
+        musique.play().catch(() => {});
+      } else {
+        musique.pause();
+      }
+    }
+
+    musique.addEventListener('play', majBoutonMusique);
+    musique.addEventListener('pause', majBoutonMusique);
+
+    curseurVolume.addEventListener('input', () => {
+      musique.volume = curseurVolume.value;
+    });
+
+    /* ----- BARRE DE PROGRESSION : avancer / reculer dans la musique ----- */
+
+    // La durée de la piste est connue : on l'affiche
+    musique.addEventListener('loadedmetadata', () => {
+      tempsTotal.textContent = formaterTemps(musique.duration);
+    });
+    musique.addEventListener('durationchange', () => {
+      tempsTotal.textContent = formaterTemps(musique.duration);
+    });
+
+    // Pendant la lecture, la barre avance toute seule (sauf si on la déplace)
+    musique.addEventListener('timeupdate', () => {
+      if (glisseProgression || !musique.duration) return;
+      barreProgression.value = (musique.currentTime / musique.duration) * 100;
+      tempsActuel.textContent = formaterTemps(musique.currentTime);
+    });
+
+    // On commence à déplacer la barre
+    ['pointerdown', 'touchstart', 'mousedown'].forEach((evt) => {
+      barreProgression.addEventListener(evt, () => { glisseProgression = true; });
+    });
+
+    // On déplace la barre : on met à jour le temps affiché et la position de la musique
+    barreProgression.addEventListener('input', () => {
+      if (!musique.duration) return;
+      const nouveauTemps = (barreProgression.value / 100) * musique.duration;
+      tempsActuel.textContent = formaterTemps(nouveauTemps);
+      musique.currentTime = nouveauTemps;
+    });
+
+    // On relâche la barre : la barre reprend sa mise à jour automatique
+    ['pointerup', 'touchend', 'mouseup', 'change'].forEach((evt) => {
+      barreProgression.addEventListener(evt, () => { glisseProgression = false; });
+    });
+
+    // On charge la première piste, puis on tente de lancer la musique.
+    // Les navigateurs bloquent souvent le son automatique : dans ce cas,
+    // elle démarre au premier clic sur la page.
+    chargerPiste(0);
+    musique.play().catch(() => {
+      const demarrer = (e) => {
+        document.removeEventListener('pointerdown', demarrer);
+        if (e.target.closest('.musique')) return; // les contrôles de musique gèrent eux-mêmes
+        musique.play().catch(() => {});
+      };
+      document.addEventListener('pointerdown', demarrer);
+    });
+
+    /* =====================================================================
+       DÉCOMPTE JUSQU'AU 25 DÉCEMBRE 2026
+       ===================================================================== */
+    const dateNoel = new Date(2026, 11, 25, 0, 0, 0); // mois 11 = décembre
+
+    function majDecompte() {
+      const reste = dateNoel - new Date();
+
+      if (reste <= 0) {
+        document.querySelector('.decompte-titre').style.display = 'none';
+        document.getElementById('decompte').innerHTML =
+          '<div class="decompte-fin">🎅 C\'est Noël ! 🎁</div>';
+        return;
+      }
+
+      const jours    = Math.floor(reste / (1000 * 60 * 60 * 24));
+      const heures   = Math.floor((reste / (1000 * 60 * 60)) % 24);
+      const minutes  = Math.floor((reste / (1000 * 60)) % 60);
+      const secondes = Math.floor((reste / 1000) % 60);
+
+      document.getElementById('d-jours').textContent    = jours;
+      document.getElementById('d-heures').textContent   = String(heures).padStart(2, '0');
+      document.getElementById('d-minutes').textContent  = String(minutes).padStart(2, '0');
+      document.getElementById('d-secondes').textContent = String(secondes).padStart(2, '0');
+    }
+
+    majDecompte();
+    setInterval(majDecompte, 1000);
+
+    function lancerNeige() {
+      const zoneNeige = document.getElementById('neige');
+      for (let i = 0; i < 30; i++) {
+        const flocon = document.createElement('div');
+        flocon.className = 'flocon';
+        flocon.textContent = '❄';
+        flocon.style.left = Math.random() * 100 + 'vw';
+        flocon.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        flocon.style.animationDelay = Math.random() * 5 + 's';
+        flocon.style.fontSize = (Math.random() * 12 + 12) + 'px';
+        zoneNeige.appendChild(flocon);
+      }
+    }
+
+    lancerNeige();
+    for(let i=0;i<300;i++){const s=document.createElement('div');s.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;pointer-events:none;z-index:0`;s.animate([{opacity:.15},{opacity:1},{opacity:.15}],{duration:1500+Math.random()*3000,delay:Math.random()*3000,iterations:Infinity});document.body.appendChild(s);}
+
+    /* ===== ÉTOILES FILANTES ===== */
+    function etoileFilante() {
+      const e = document.createElement('div');
+      const x = Math.random() * window.innerWidth * 0.8;
+      const y = Math.random() * window.innerHeight * 0.4;
+      e.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);box-shadow:0 0 8px #fff;transform-origin:left center;opacity:0;pointer-events:none;z-index:0`;
+      document.body.appendChild(e);
+      const dx = 330, dy = 230; // direction : vers le bas à droite
+      const anim = e.animate([
+        { transform: 'translate(0,0) rotate(35deg)', opacity: 0 },
+        { opacity: 1, offset: 0.15 },
+        { transform: `translate(${dx}px,${dy}px) rotate(35deg)`, opacity: 0 }
+      ], { duration: 900 + Math.random() * 600, easing: 'ease-in' });
+      anim.onfinish = () => e.remove();
+      setTimeout(etoileFilante, 1500 + Math.random() * 3500); // prochaine étoile filante
+    }
+    etoileFilante();
+
+    animerTrain();
+  </script>
+</body>
+</html>
