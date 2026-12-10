@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Noël • Arthur</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --fond-haut: #162e38;
+  --fond-bas: #071117;
+  --couleur-titre: #ffd32a;
+  --boule-1: #e55039;
+  --boule-2: #f6b93b;
+  --boule-3: #1e90ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, var(--fond-haut), var(--fond-bas));
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  overflow-x: hidden;
+}
+
+.flocon {
+  position: fixed;
+  top: -15px;
+  color: white;
+  pointer-events: none;
+  animation: chute linear infinite;
+  z-index: 10;
+}
+
+@keyframes chute {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.carte {
+  position: relative;
+  z-index: 1;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 28px;
+  padding: 24px 16px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.65);
+}
+
+h1 {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 2.5rem;
+  color: var(--couleur-titre);
+  margin-bottom: 10px;
+}
+
+.message {
+  font-size: 0.9rem;
+  margin-bottom: 22px;
+}
+
+.scene-container {
+  position: relative;
+  width: 280px;
+  height: 325px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+
+
+.traineau {
+  position: fixed;
+  top: 100px;
+  left: 0;
+  font-size: 45px;
+  white-space: nowrap;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px white);
+  animation: passagePereNoel 12s linear infinite;
+}
+
+@keyframes passagePereNoel {
+  0% {
+    transform: translateX(-100vw) scaleX(-1);
+  }
+
+  50% {
+    transform: translateX(0) translateY(-20px) scaleX(-1);
+  }
+
+  100% {
+    transform: translateX(100vw) scaleX(-1);
+  }
+}
+
+
+
+
+
+
+/* SAPIN */
+
+.sapin-svg {
+  position: relative;
+  z-index: 2;
+  width: 260px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 15px 20px rgba(0,0,0,0.5));
+}
+
+.rails {
+  position: absolute;
+  bottom: 14px;
+  left: 10px;
+  width: 260px;
+  height: 54px;
+  border: 3px dashed rgba(255,211,42,0.45);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.wagon {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  font-size: 26px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.boule-3d {
+  transition: filter 0.3s;
+}
+
+.boules-allumees .boule-3d {
+  filter: drop-shadow(0 0 8px white) brightness(1.3);
+}
+
+/* ETOILE */
+
+.halo-lumiere {
+  transform-origin: 130px 18px;
+  opacity: 0.48;
+  animation: respirerHalo 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes respirerHalo {
+  from { transform: scale(0.95); opacity: 0.4; }
+  to { transform: scale(1.08); opacity: 0.6; }
+}
+
+.etoile-groupe {
+  cursor: pointer;
+}
+
+.etoile-logo {
+  transform-origin: 130px 20px;
+  animation: scintillerDoux 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes scintillerDoux {
+  from { transform: scale(1); filter: drop-shadow(0 0 6px gold); }
+  to { transform: scale(1.05); filter: drop-shadow(0 0 16px gold); }
+}
+
+.mode-etincelant .etoile-logo {
+  animation: brillerCouleurs 2.2s linear infinite;
+}
+
+@keyframes brillerCouleurs {
+  0% { filter: hue-rotate(0deg) brightness(1.2); }
+  33% { filter: hue-rotate(110deg) brightness(1.4); }
+  66% { filter: hue-rotate(240deg) brightness(1.4); }
+  100% { filter: hue-rotate(360deg) brightness(1.2); }
+}
+
+/* BOUTONS */
+
+.boutons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+button {
+  background: linear-gradient(135deg,#e55039,#c23616);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50px;
+  font-family: 'Poppins',sans-serif;
+  cursor: pointer;
+}
+
+button.btn-secondaire {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+button.actif {
+  background: linear-gradient(135deg,#f7b731,#fa8231);
+  color: #1e272e;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 18px;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.6);
+}
+
+
+
+/* ============================= */
+/* JEU DINO VERSION NOEL */
+/* ============================= */
+
+.zone-jeu {
+  display: none;
+  margin-top: 20px;
+  padding: 14px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+}
+
+.zone-jeu.visible {
+  display: block;
+}
+
+.titre-jeu {
+  color: #ffd32a;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.infos-jeu {
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+
+.terrain-jeu {
+  position: relative;
+  height: 150px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(#163d50, #8cc9df);
+  border-bottom: 6px solid #ffffff;
+  cursor: pointer;
+}
+
+.lune-jeu {
+  position: absolute;
+  right: 25px;
+  top: 12px;
+  font-size: 28px;
+}
+
+.sol-jeu {
+  position: absolute;
+  bottom: 0;
+  height: 8px;
+  width: 100%;
+  background: #e8f7ff;
+}
+
+.renne {
+  position: absolute;
+  bottom: 5px;
+  left: 25px;
+  font-size: 38px;
+  z-index: 2;
+}
+
+.obstacle-noel {
+  position: absolute;
+  bottom: 5px;
+  right: -50px;
+  font-size: 32px;
+}
+
+.message-jeu {
+  position: absolute;
+  width: 100%;
+  top: 35px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 2px 3px black;
+  pointer-events: none;
+}
+
+.boutons-jeu {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.renne-saute {
+  animation: sautRenne 0.55s ease-out;
+}
+
+@keyframes sautRenne {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-85px); }
+  100% { transform: translateY(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="neige"></div>
+
+<div class="carte">
+
+<h1>Joyeux Noël !</h1>
+
+<p class="message">
+<strong>Arthur</strong> vous souhaite de merveilleuses fêtes de fin d'année !
+</p>
+
+<div class="scene-container" id="scene">
+
+<!-- TRAÎNEAU DERRIÈRE LE SAPIN -->
+<div class="traineau">
+🦌🦌🦌🛷🎅
+</div>
+
+<div class="rails"></div>
+
+<svg id="sapin" class="sapin-svg" viewBox="0 0 260 310">
+
+<defs>
+
+<linearGradient id="brancheBas" x1="0%" y1="0%" x2="100%" y2="80%">
+<stop offset="0%" stop-color="#1e6b43"/>
+<stop offset="50%" stop-color="#11472b"/>
+<stop offset="100%" stop-color="#082918"/>
+</linearGradient>
+
+<linearGradient id="brancheMilieu" x1="0%" y1="0%" x2="100%" y2="80%">
+<stop offset="0%" stop-color="#278554"/>
+<stop offset="55%" stop-color="#155735"/>
+<stop offset="100%" stop-color="#0b3620"/>
+</linearGradient>
+
+<linearGradient id="brancheHaut" x1="0%" y1="0%" x2="100%" y2="80%">
+<stop offset="0%" stop-color="#32a86b"/>
+<stop offset="60%" stop-color="#1c6e43"/>
+<stop offset="100%" stop-color="#0e4227"/>
+</linearGradient>
+
+<radialGradient id="reflet3D" cx="35%" cy="30%" r="65%">
+<stop offset="0%" stop-color="white" stop-opacity="0.85"/>
+<stop offset="30%" stop-color="white" stop-opacity="0.15"/>
+<stop offset="100%" stop-color="black" stop-opacity="0.45"/>
+</radialGradient>
+
+<linearGradient id="troncBois">
+<stop offset="0%" stop-color="#5d4037"/>
+<stop offset="100%" stop-color="#2e1d18"/>
+</linearGradient>
+
+<radialGradient id="haloEtoile">
+<stop offset="0%" stop-color="white" stop-opacity="0.85"/>
+<stop offset="22%" stop-color="#ffd32a" stop-opacity="0.55"/>
+<stop offset="55%" stop-color="#f6b93b" stop-opacity="0.22"/>
+<stop offset="100%" stop-color="#ffd32a" stop-opacity="0"/>
+</radialGradient>
+
+</defs>
+
+<ellipse cx="130" cy="288" rx="80" ry="11" fill="rgba(0,0,0,0.5)"/>
+
+<rect x="115" y="248" width="30" height="40" rx="4" fill="url(#troncBois)"/>
+
+<g onclick="toggleBoules()">
+
+<path d="M130 175 L28 256 Q75 270 130 258 Q185 270 232 256 Z" fill="url(#brancheBas)"/>
+
+<path d="M130 125 L42 206 Q85 220 130 208 Q175 220 218 206 Z" fill="url(#brancheMilieu)"/>
+
+<path d="M130 80 L60 154 Q95 166 130 156 Q165 166 200 154 Z" fill="url(#brancheHaut)"/>
+
+<path d="M130 48 L78 106 Q105 116 130 108 Q155 116 182 106 Z" fill="url(#brancheHaut)"/>
+
+<path d="M88 95 Q135 112 175 98" fill="none" stroke="#ffd32a" stroke-width="2" stroke-dasharray="3,4"/>
+
+<path d="M65 148 Q130 172 195 150" fill="none" stroke="#ffd32a" stroke-width="2.5" stroke-dasharray="3,4"/>
+
+<path d="M48 200 Q130 228 212 202" fill="none" stroke="#ffd32a" stroke-width="2.5" stroke-dasharray="3,4"/>
+
+<path d="M38 248 Q130 274 222 248" fill="none" stroke="#ffd32a" stroke-width="3" stroke-dasharray="3,4"/>
+
+<g class="boule-3d">
+<circle cx="108" cy="90" r="8" fill="var(--boule-1)"/>
+<circle cx="108" cy="90" r="8" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="152" cy="94" r="8" fill="var(--boule-2)"/>
+<circle cx="152" cy="94" r="8" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="88" cy="142" r="9.5" fill="var(--boule-3)"/>
+<circle cx="88" cy="142" r="9.5" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="132" cy="138" r="9.5" fill="var(--boule-1)"/>
+<circle cx="132" cy="138" r="9.5" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="172" cy="146" r="9.5" fill="var(--boule-2)"/>
+<circle cx="172" cy="146" r="9.5" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="74" cy="194" r="11" fill="var(--boule-2)"/>
+<circle cx="74" cy="194" r="11" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="115" cy="190" r="11" fill="var(--boule-3)"/>
+<circle cx="115" cy="190" r="11" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="155" cy="196" r="11" fill="var(--boule-1)"/>
+<circle cx="155" cy="196" r="11" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="190" cy="192" r="10" fill="var(--boule-3)"/>
+<circle cx="190" cy="192" r="10" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="62" cy="242" r="12" fill="var(--boule-1)"/>
+<circle cx="62" cy="242" r="12" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="105" cy="246" r="12" fill="var(--boule-2)"/>
+<circle cx="105" cy="246" r="12" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="152" cy="244" r="12" fill="var(--boule-3)"/>
+<circle cx="152" cy="244" r="12" fill="url(#reflet3D)"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="198" cy="240" r="12" fill="var(--boule-2)"/>
+<circle cx="198" cy="240" r="12" fill="url(#reflet3D)"/>
+</g>
+
+</g>
+
+<g id="groupe-etoile" class="etoile-groupe" onclick="activerEtoile()">
+
+<circle class="halo-lumiere" cx="130" cy="18" r="140" fill="url(#haloEtoile)"/>
+
+<g class="etoile-logo">
+<image href="https://mverquin-stjo.github.io/snt_test_noel/LOGO_SaintJOSEPH.jpg"
+x="82" y="-12" width="96" height="62"
+preserveAspectRatio="xMidYMid meet"/>
+</g>
+
+</g>
+
+</svg>
+
+</div>
+
+<div class="boutons">
+
+<button onclick="toggleBoules()">✨ Boules</button>
+
+<button id="btn-etoile" class="btn-secondaire" onclick="activerEtoile()">⭐ Étoile</button>
+
+<button id="btn-train" class="btn-secondaire actif" onclick="toggleTrain()">🚂 Train en marche</button>
+
+<button class="btn-secondaire" onclick="ouvrirJeu()">
+  🎅 Jeu de Noël
+</button>
+
+<!-- NOUVEAU BOUTON MUSIQUE -->
+<button id="btn-musique" class="btn-secondaire" onclick="toggleMusique()">🎵 Musique de Noël</button>
+
+</div>
+
+<!-- JEU DINO DE NOEL -->
+
+<div class="zone-jeu" id="zoneJeu">
+
+  <h2 class="titre-jeu">🎄 Rudolph Run 🎄</h2>
+
+  <div class="infos-jeu">
+    <span>⭐ Score : <strong id="scoreJeu">0</strong></span>
+    <span>🏆 Record : <strong id="recordJeu">0</strong></span>
+  </div>
+
+  <div class="terrain-jeu" id="terrainJeu"
+       onclick="sauterRenne()">
+
+    <div class="lune-jeu">🌙</div>
+
+    <div class="message-jeu" id="messageJeu">
+      Appuie pour commencer !
+    </div>
+
+    <div class="renne" id="renne">🦌</div>
+
+    <div class="sol-jeu"></div>
+
+  </div>
+
+  <p style="font-size:0.75rem;margin-top:8px;">
+    ␣ Espace ou clic pour sauter et éviter les obstacles !
+  </p>
+
+  <div class="boutons-jeu">
+
+    <button onclick="demarrerJeu()">
+      🎮 Jouer / Recommencer
+    </button>
+
+    <button class="btn-secondaire" onclick="fermerJeu()">
+      ❌ Fermer
+    </button>
+
+  </div>
+
+</div>
+
+<footer>
+Projet SNT • Lycée Saint-Joseph Hazebrouck • 2GT
+</footer>
+
+</div>
+
+<script>
+
+/* TRAIN */
+
+const convoiTrain = ["🚂","🎅","🧸","🎁","🦌"];
+
+let vitesseTrain = 0.025;
+let trainEnMarche = true;
+let angleTrain = 0;
+
+const scene = document.getElementById('scene');
+const elementsWagons = [];
+
+convoiTrain.forEach((symbole) => {
+  const div = document.createElement('div');
+  div.className = 'wagon';
+  div.textContent = symbole;
+  scene.appendChild(div);
+  elementsWagons.push(div);
+});
+
+function animerTrain() {
+
+  if (trainEnMarche) {
+    angleTrain += vitesseTrain;
+  }
+
+  elementsWagons.forEach((wagon, index) => {
+
+    const angleWagon = angleTrain - (index * 0.32);
+
+    const rayonX = 122;
+    const rayonY = 22;
+
+    const x = Math.cos(angleWagon) * rayonX;
+    const y = Math.sin(angleWagon) * rayonY;
+
+    wagon.style.transform =
+      `translate(calc(-50% + ${x}px), ${y}px)`;
+
+    if (Math.sin(angleWagon) > 0) {
+      wagon.style.zIndex = 3;
+      wagon.style.opacity = 1;
+      wagon.style.fontSize = "28px";
+    } else {
+      wagon.style.zIndex = 1;
+      wagon.style.opacity = 0.55;
+      wagon.style.fontSize = "21px";
+    }
+
+  });
+
+  requestAnimationFrame(animerTrain);
+}
+
+function toggleTrain() {
+
+  const bouton = document.getElementById('btn-train');
+
+  trainEnMarche = !trainEnMarche;
+
+  bouton.classList.toggle('actif', trainEnMarche);
+
+  bouton.textContent = trainEnMarche
+    ? "🚂 Train en marche"
+    : "⏸️ Train arrêté";
+}
+
+/* BOULeS */
+
+function toggleBoules() {
+  document.getElementById('sapin')
+    .classList.toggle('boules-allumees');
+}
+
+/* ETOILE */
+
+let etoileActive = false;
+
+function activerEtoile() {
+
+  const groupeEtoile = document.getElementById('groupe-etoile');
+  const bouton = document.getElementById('btn-etoile');
+
+  etoileActive = !etoileActive;
+
+  groupeEtoile.classList.toggle('mode-etincelant', etoileActive);
+  bouton.classList.toggle('actif', etoileActive);
+}
+
+
+/* MUSIQUE DE NOEL */
+
+let musiqueActive = false;
+let contexteAudio = null;
+let minuteurMusique = null;
+
+function jouerMelodie() {
+
+  if (!musiqueActive) return;
+
+  if (!contexteAudio) {
+    contexteAudio = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  const notes = [
+    659, 659, 659, 0,
+    659, 659, 659, 0,
+    659, 784, 523, 587, 659, 0,
+    698, 698, 698, 698,
+    698, 659, 659, 659,
+    659, 587, 587, 659, 587, 784
+  ];
+
+  const dureeNote = 0.25;
+  const debut = contexteAudio.currentTime;
+
+  notes.forEach((frequence, index) => {
+
+    if (frequence === 0) return;
+
+    const oscillateur = contexteAudio.createOscillator();
+    const volume = contexteAudio.createGain();
+
+    oscillateur.type = "sine";
+    oscillateur.frequency.value = frequence;
+
+    volume.gain.setValueAtTime(0, debut + index * dureeNote);
+
+    volume.gain.linearRampToValueAtTime(
+      0.15,
+      debut + index * dureeNote + 0.03
+    );
+
+    volume.gain.exponentialRampToValueAtTime(
+      0.001,
+      debut + index * dureeNote + 0.22
+    );
+
+    oscillateur.connect(volume);
+    volume.connect(contexteAudio.destination);
+
+    oscillateur.start(debut + index * dureeNote);
+    oscillateur.stop(debut + index * dureeNote + 0.23);
+
+  });
+
+  minuteurMusique = setTimeout(
+    jouerMelodie,
+    notes.length * dureeNote * 1000
+  );
+}
+
+function toggleMusique() {
+
+  const bouton = document.getElementById('btn-musique');
+
+  musiqueActive = !musiqueActive;
+
+  if (musiqueActive) {
+
+    jouerMelodie();
+
+    bouton.textContent = "🔇 Arrêter la musique";
+    bouton.classList.add('actif');
+
+  } else {
+
+    clearTimeout(minuteurMusique);
+
+    bouton.textContent = "🎵 Musique de Noël";
+    bouton.classList.remove('actif');
+
+  }
+}
+
+
+/* NEIGE */
+
+function lancerNeige() {
+
+  const zoneNeige = document.getElementById('neige');
+
+  for (let i = 0; i < 30; i++) {
+
+    const flocon = document.createElement('div');
+
+    flocon.className = 'flocon';
+    flocon.textContent = '❄';
+
+    flocon.style.left = Math.random() * 100 + 'vw';
+
+    flocon.style.animationDuration =
+      (Math.random() * 5 + 5) + 's';
+
+    flocon.style.animationDelay =
+      Math.random() * 5 + 's';
+
+    flocon.style.fontSize =
+      (Math.random() * 12 + 12) + 'px';
+
+    zoneNeige.appendChild(flocon);
+  }
+}
+
+lancerNeige();
+animerTrain();
+
+
+/* ================================= */
+/* JEU DINO DE NOEL */
+/* ================================= */
+
+let jeuActif = false;
+let jeuDemarre = false;
+let scoreNoel = 0;
+let recordNoel = 0;
+
+let positionObstacle = 0;
+let vitesseObstacle = 3;
+let animationJeu = null;
+let dernierTemps = 0;
+let tempsObstacle = 0;
+let enSaut = false;
+
+let obstacleActuel = null;
+
+const obstaclesNoel = ["🎁", "⛄", "🎄", "🎅"];
+
+function ouvrirJeu() {
+  document.getElementById("zoneJeu")
+    .classList.add("visible");
+
+  afficherMessageJeu("Appuie pour commencer !");
+}
+
+function fermerJeu() {
+  jeuActif = false;
+  jeuDemarre = false;
+
+  cancelAnimationFrame(animationJeu);
+
+  document.getElementById("zoneJeu")
+    .classList.remove("visible");
+
+  if (obstacleActuel) {
+    obstacleActuel.remove();
+    obstacleActuel = null;
+  }
+}
+
+function afficherMessageJeu(message) {
+  document.getElementById("messageJeu").textContent = message;
+}
+
+function demarrerJeu() {
+
+  cancelAnimationFrame(animationJeu);
+
+  if (obstacleActuel) {
+    obstacleActuel.remove();
+    obstacleActuel = null;
+  }
+
+  jeuActif = true;
+  jeuDemarre = true;
+
+  scoreNoel = 0;
+  positionObstacle = 0;
+  vitesseObstacle = 3;
+  tempsObstacle = 0;
+  dernierTemps = 0;
+  enSaut = false;
+
+  document.getElementById("scoreJeu").textContent = "0";
+
+  document.getElementById("renne").style.transform = "translateY(0)";
+
+  afficherMessageJeu("🎄 Bonne chance !");
+
+  animationJeu = requestAnimationFrame(boucleJeu);
+}
+
+function sauterRenne() {
+
+  if (!jeuActif) {
+    if (!jeuDemarre) demarrerJeu();
+    return;
+  }
+
+  if (enSaut) return;
+
+  enSaut = true;
+
+  const renne = document.getElementById("renne");
+
+  renne.classList.remove("renne-saute");
+
+  // Relance l'animation
+  void renne.offsetWidth;
+
+  renne.classList.add("renne-saute");
+
+  setTimeout(() => {
+    renne.classList.remove("renne-saute");
+    enSaut = false;
+  }, 550);
+}
+
+function creerObstacle() {
+
+  if (obstacleActuel) return;
+
+  obstacleActuel = document.createElement("div");
+
+  obstacleActuel.className = "obstacle-noel";
+
+  obstacleActuel.textContent =
+    obstaclesNoel[Math.floor(Math.random() * obstaclesNoel.length)];
+
+  document.getElementById("terrainJeu")
+    .appendChild(obstacleActuel);
+
+  positionObstacle = 0;
+}
+
+function boucleJeu(temps) {
+
+  if (!jeuActif) return;
+
+  if (!dernierTemps) dernierTemps = temps;
+
+  const delta = Math.min((temps - dernierTemps) / 16.67, 2);
+
+  dernierTemps = temps;
+
+  tempsObstacle += delta;
+
+  // Création des obstacles
+
+  if (!obstacleActuel && tempsObstacle > 75) {
+    creerObstacle();
+    tempsObstacle = 0;
+  }
+
+  // Déplacement des obstacles
+
+  if (obstacleActuel) {
+
+    positionObstacle += vitesseObstacle * delta;
+
+    obstacleActuel.style.right =
+      (positionObstacle) + "px";
+
+    // Collision avec le renne
+
+    const renne = document.getElementById("renne");
+
+    const obstacleX =
+      obstacleActuel.getBoundingClientRect();
+
+    const renneX = renne.getBoundingClientRect();
+
+    const collisionHorizontale =
+      obstacleX.left < renneX.right - 8 &&
+      obstacleX.right > renneX.left + 8;
+
+    const collisionVerticale =
+      renneX.bottom > obstacleX.top + 10;
+
+    if (collisionHorizontale && collisionVerticale) {
+      terminerJeu();
+      return;
+    }
+
+    // Obstacle évité
+
+    if (positionObstacle >
+        document.getElementById("terrainJeu").clientWidth + 40) {
+
+      obstacleActuel.remove();
+      obstacleActuel = null;
+
+      scoreNoel++;
+
+      document.getElementById("scoreJeu").textContent =
+        scoreNoel;
+
+      // Augmentation progressive de la difficulté
+
+      vitesseObstacle = Math.min(3 + scoreNoel * 0.15, 8);
+
+      if (scoreNoel > recordNoel) {
+        recordNoel = scoreNoel;
+
+        document.getElementById("recordJeu").textContent =
+          recordNoel;
+      }
+    }
+  }
+
+  animationJeu = requestAnimationFrame(boucleJeu);
+}
+
+function terminerJeu() {
+
+  jeuActif = false;
+  jeuDemarre = false;
+
+  cancelAnimationFrame(animationJeu);
+
+  afficherMessageJeu("🎅 Perdu ! Score : " + scoreNoel);
+
+  if (scoreNoel > recordNoel) {
+    recordNoel = scoreNoel;
+  }
+
+  document.getElementById("recordJeu").textContent =
+    recordNoel;
+}
+
+// Barre espace pour sauter
+
+document.addEventListener("keydown", function(e) {
+
+  if (e.code === "Space" &&
+      document.getElementById("zoneJeu").classList.contains("visible")) {
+
+    e.preventDefault();
+    sauterRenne();
+  }
+
+});
+
+
+</script>
+
+</body>
+</html>
