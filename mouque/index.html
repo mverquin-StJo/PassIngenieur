@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- ÉTAPE 1 : Mettre le prénom de l'élève -->
-  <title>Vœux de Noël • [PRÉNOM]</title>
+  <title>Vœux de Noël • Cyril</title>
   
   <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
@@ -50,6 +50,14 @@
     @keyframes chute {
       from { transform: translateY(-10vh) rotate(0deg); }
       to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Ensemble : carte musique (gauche) + carte centrale + carte liste (droite) */
+    .ensemble {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
     }
 
     /* Carte principale */
@@ -231,156 +239,690 @@
       font-size: 0.72rem;
       color: rgba(255, 255, 255, 0.6);
     }
+
+    /* =====================================================================
+       CARTE MUSIQUE (style Spotify) : à gauche de la carte centrale
+       ===================================================================== */
+    .ensemble .carte-musique {
+      position: absolute;
+      right: calc(100% + 24px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 300px;
+      max-width: none;
+      padding: 20px 18px 18px;
+      text-align: left;
+    }
+
+    .musique-entete {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 14px;
+    }
+    .musique-entete .point {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1ed760;
+      box-shadow: 0 0 8px #1ed760;
+    }
+
+    /* Pochette */
+    .pochette {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), transparent 45%),
+        linear-gradient(135deg, #b80909 0%, #7a1f3d 45%, #1e6b43 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      transition: transform 0.4s ease;
+    }
+    .carte-musique.joue .pochette { transform: scale(1.02); }
+
+    /* Égaliseur animé (visible pendant la lecture) */
+    .equalizer {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 22px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .carte-musique.joue .equalizer { opacity: 1; }
+    .equalizer i {
+      display: block;
+      width: 4px;
+      height: 100%;
+      background: #1ed760;
+      border-radius: 2px;
+      transform-origin: bottom;
+      animation: egaliser 0.9s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    .carte-musique.joue .equalizer i { animation-play-state: running; }
+    .equalizer i:nth-child(2) { animation-delay: -0.3s; animation-duration: 0.7s; }
+    .equalizer i:nth-child(3) { animation-delay: -0.6s; animation-duration: 1.1s; }
+    .equalizer i:nth-child(4) { animation-delay: -0.15s; animation-duration: 0.8s; }
+    @keyframes egaliser {
+      0%, 100% { transform: scaleY(0.25); }
+      50%      { transform: scaleY(1); }
+    }
+
+    /* Titre + artiste */
+    .infos-piste { margin: 16px 0 12px; }
+    .titre-piste {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .artiste-piste {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 2px;
+    }
+
+    /* Barres (progression + volume) */
+    .barre {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 4px;
+      outline: none;
+      cursor: pointer;
+      background: linear-gradient(to right, #ffffff var(--pct, 0%), rgba(255, 255, 255, 0.25) var(--pct, 0%));
+      transition: background 0.2s;
+    }
+    .barre:hover {
+      background: linear-gradient(to right, #1ed760 var(--pct, 0%), rgba(255, 255, 255, 0.25) var(--pct, 0%));
+    }
+    .barre::-webkit-slider-runnable-track { height: 4px; background: transparent; }
+    .barre::-moz-range-track { height: 4px; background: transparent; }
+    .barre::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      margin-top: -4px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .barre::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .barre:hover::-webkit-slider-thumb,
+    .barre:focus::-webkit-slider-thumb { opacity: 1; }
+    .barre:hover::-moz-range-thumb,
+    .barre:focus::-moz-range-thumb { opacity: 1; }
+
+    .progression-ligne {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .temps {
+      font-size: 0.68rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.65);
+      font-variant-numeric: tabular-nums;
+      min-width: 32px;
+    }
+    .temps.droite { text-align: right; }
+
+    /* Boutons de contrôle (annulent le style des boutons du site) */
+    .carte-musique .controles {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin: 16px 0 14px;
+    }
+    .carte-musique .ctrl {
+      background: none;
+      border: none;
+      padding: 0;
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, color 0.15s;
+    }
+    .carte-musique .ctrl:hover { transform: scale(1.1); color: #ffffff; }
+    .carte-musique .ctrl svg { width: 26px; height: 26px; fill: currentColor; }
+    .carte-musique .ctrl.play {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #1ed760;
+      color: #000000;
+    }
+    .carte-musique .ctrl.play:hover { transform: scale(1.07); background: #3be477; color: #000000; }
+    .carte-musique .ctrl.play svg { width: 26px; height: 26px; }
+
+    .volume-ligne {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .carte-musique .btn-volume {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 1rem;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .carte-musique .btn-volume:hover { transform: scale(1.1); }
+
+    .statut-musique {
+      min-height: 1em;
+      margin-top: 10px;
+      font-size: 0.7rem;
+      color: #ffb347;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       CARTE LISTE DE NOËL : à droite de la carte centrale
+       (décompte en haut + liste interactive en dessous)
+       ===================================================================== */
+    .ensemble .carte-liste {
+      position: absolute;
+      left: calc(100% + 24px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 300px;
+      max-width: none;
+      padding: 20px 18px 18px;
+      text-align: left;
+    }
+
+    .liste-entete {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 12px;
+    }
+
+    /* --- Décompte --- */
+    .decompte {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .decompte .bloc {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 10px 2px 8px;
+      text-align: center;
+    }
+    .decompte .chiffre {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffd32a;
+      text-shadow: 0 0 10px rgba(255, 211, 42, 0.4);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .decompte .libelle {
+      display: block;
+      font-size: 0.58rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 2px;
+    }
+    .decompte-fin {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 1.7rem;
+      color: #ffd32a;
+      padding: 10px 0;
+    }
+
+    .separateur {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.15);
+      margin: 18px 0 14px;
+    }
+
+    /* --- Liste de Noël --- */
+    .liste-titre {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 1.5rem;
+      color: #ffd32a;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .ajout-ligne {
+      display: flex;
+      gap: 8px;
+    }
+    .ajout-ligne input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50px;
+      padding: 9px 14px;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .ajout-ligne input[type="text"]::placeholder { color: rgba(255, 255, 255, 0.5); }
+    .ajout-ligne input[type="text"]:focus {
+      border-color: #ffd32a;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .carte-liste .btn-ajouter {
+      background: linear-gradient(135deg, #f7b731, #fa8231);
+      color: #1e272e;
+      font-weight: 700;
+      padding: 9px 14px;
+      flex-shrink: 0;
+    }
+
+    /* Progression de la liste */
+    .liste-progression {
+      margin: 12px 0 8px;
+    }
+    .liste-progression .texte-prog {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 5px;
+    }
+    .liste-progression .fond-prog {
+      height: 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+    .liste-progression .remplissage {
+      height: 100%;
+      width: 0%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #30d158, #ffd32a);
+      transition: width 0.35s ease;
+    }
+
+    /* Éléments de la liste */
+    .liste-cadeaux {
+      list-style: none;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .liste-cadeaux::-webkit-scrollbar { width: 6px; }
+    .liste-cadeaux::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      animation: apparition 0.25s ease;
+    }
+    @keyframes apparition {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .item .texte {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.82rem;
+      word-wrap: break-word;
+      transition: color 0.2s;
+    }
+    .item.fait .texte {
+      text-decoration: line-through;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .carte-liste .coche {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      padding: 0;
+      border-radius: 50%;
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      color: transparent;
+      font-size: 0.7rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carte-liste .coche:hover { border-color: #30d158; transform: none; }
+    .item.fait .coche {
+      background: #30d158;
+      border-color: #30d158;
+      color: #000000;
+    }
+    .carte-liste .suppr {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.4);
+      border-radius: 6px;
+    }
+    .carte-liste .suppr:hover { color: #ff6b6b; transform: none; }
+
+    .liste-vide {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.5);
+      padding: 14px 0;
+    }
+
+    .liste-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+    .carte-liste .btn-nettoyer {
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.55);
+      text-decoration: underline;
+    }
+    .carte-liste .btn-nettoyer:hover { color: #ffffff; transform: none; }
+
+    /* Écrans étroits : les cartes musique et liste passent sous la carte centrale */
+    @media (max-width: 1100px) {
+      .ensemble .carte-musique,
+      .ensemble .carte-liste {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        margin-top: 16px;
+      }
+    }
   </style>
 </head>
 <body>
 
   <div id="neige"></div>
 
-  <div class="carte">
-    
-    <!-- 1. VŒUX PERSONNALISÉS -->
-    <h1>Joyeux Noël !</h1>
-    <p class="message">
-      <strong>Cyril</strong> Vous souhaite un Joyeux Noel !
-    </p>
+  <!-- MUSIQUE (en boucle) : les sources sont ajoutées par le JavaScript -->
+  <audio id="musique" preload="auto"></audio>
 
-    <!-- 2. SCÈNE : SAPIN RÉALISTE + LOGO D'ORIGINE + TRAIN 3D -->
-    <div class="scene-container" id="scene">
+  <div class="ensemble">
+
+    <!-- ===================== CARTE CENTRALE ===================== -->
+    <div class="carte">
       
-      <div class="rails"></div>
+      <!-- 1. VŒUX PERSONNALISÉS -->
+      <h1>Joyeux Noël !</h1>
+      <p class="message">
+        <strong>Cyril</strong> Vous souhaite un Joyeux Noel !
+      </p>
 
-      <svg id="sapin" class="sapin-svg" viewBox="0 0 260 310">
-        <defs>
-          <linearGradient id="brancheBas" x1="0%" y1="0%" x2="100%" y2="80%">
-            <stop offset="0%" stop-color="#1e6b43" />
-            <stop offset="50%" stop-color="#11472b" />
-            <stop offset="100%" stop-color="#082918" />
-          </linearGradient>
-          <linearGradient id="brancheMilieu" x1="0%" y1="0%" x2="100%" y2="80%">
-            <stop offset="0%" stop-color="#278554" />
-            <stop offset="55%" stop-color="#155735" />
-            <stop offset="100%" stop-color="#0b3620" />
-          </linearGradient>
-          <linearGradient id="brancheHaut" x1="0%" y1="0%" x2="100%" y2="80%">
-            <stop offset="0%" stop-color="#32a86b" />
-            <stop offset="60%" stop-color="#1c6e43" />
-            <stop offset="100%" stop-color="#0e4227" />
-          </linearGradient>
-          <radialGradient id="reflet3D" cx="35%" cy="30%" r="65%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
-            <stop offset="30%" stop-color="#ffffff" stop-opacity="0.15" />
-            <stop offset="100%" stop-color="#000000" stop-opacity="0.45" />
-          </radialGradient>
-          <linearGradient id="troncBois" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#5d4037" />
-            <stop offset="100%" stop-color="#2e1d18" />
-          </linearGradient>
+      <!-- 2. SCÈNE : SAPIN RÉALISTE + LOGO D'ORIGINE + TRAIN 3D -->
+      <div class="scene-container" id="scene">
+        
+        <div class="rails"></div>
 
-          <!-- HALO RADIAL DOUX ET CHALEUREUX QUI RAYONNE SUR LE SAPIN -->
-          <radialGradient id="haloEtoile" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
-            <stop offset="22%" stop-color="#ffd32a" stop-opacity="0.55" />
-            <stop offset="55%" stop-color="#f6b93b" stop-opacity="0.22" />
-            <stop offset="100%" stop-color="#ffd32a" stop-opacity="0" />
-          </radialGradient>
-        </defs>
+        <svg id="sapin" class="sapin-svg" viewBox="0 0 260 310">
+          <defs>
+            <linearGradient id="brancheBas" x1="0%" y1="0%" x2="100%" y2="80%">
+              <stop offset="0%" stop-color="#1e6b43" />
+              <stop offset="50%" stop-color="#11472b" />
+              <stop offset="100%" stop-color="#082918" />
+            </linearGradient>
+            <linearGradient id="brancheMilieu" x1="0%" y1="0%" x2="100%" y2="80%">
+              <stop offset="0%" stop-color="#278554" />
+              <stop offset="55%" stop-color="#155735" />
+              <stop offset="100%" stop-color="#0b3620" />
+            </linearGradient>
+            <linearGradient id="brancheHaut" x1="0%" y1="0%" x2="100%" y2="80%">
+              <stop offset="0%" stop-color="#32a86b" />
+              <stop offset="60%" stop-color="#1c6e43" />
+              <stop offset="100%" stop-color="#0e4227" />
+            </linearGradient>
+            <radialGradient id="reflet3D" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+              <stop offset="30%" stop-color="#ffffff" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.45" />
+            </radialGradient>
+            <linearGradient id="troncBois" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5d4037" />
+              <stop offset="100%" stop-color="#2e1d18" />
+            </linearGradient>
 
-        <!-- Ombre portée au sol -->
-        <ellipse cx="130" cy="288" rx="80" ry="11" fill="rgba(0,0,0,0.5)" />
-        <!-- Tronc -->
-        <rect x="115" y="248" width="30" height="40" rx="4" fill="url(#troncBois)" />
+            <!-- HALO RADIAL DOUX ET CHALEUREUX QUI RAYONNE SUR LE SAPIN -->
+            <radialGradient id="haloEtoile" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+              <stop offset="22%" stop-color="#ffd32a" stop-opacity="0.55" />
+              <stop offset="55%" stop-color="#f6b93b" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ffd32a" stop-opacity="0" />
+            </radialGradient>
+          </defs>
 
-        <!-- Branches du sapin (clic = allumer les boules) -->
-        <g onclick="toggleBoules()">
-          <path d="M130 175 L28 256 Q75 270 130 258 Q185 270 232 256 Z" fill="url(#brancheBas)" />
-          <path d="M130 125 L42 206 Q85 220 130 208 Q175 220 218 206 Z" fill="url(#brancheMilieu)" />
-          <path d="M130 80 L60 154 Q95 166 130 156 Q165 166 200 154 Z" fill="url(#brancheHaut)" />
-          <path d="M130 48 L78 106 Q105 116 130 108 Q155 116 182 106 Z" fill="url(#brancheHaut)" />
+          <!-- Ombre portée au sol -->
+          <ellipse cx="130" cy="288" rx="80" ry="11" fill="rgba(0,0,0,0.5)" />
+          <!-- Tronc -->
+          <rect x="115" y="248" width="30" height="40" rx="4" fill="url(#troncBois)" />
 
-          <!-- GROUPE DES GUIRLANDES (pour le bouton Guirlandes) -->
-          <g class="guirlandes">
+          <!-- Branches du sapin (clic = allumer les boules) -->
+          <g onclick="toggleBoules()">
+            <path d="M130 175 L28 256 Q75 270 130 258 Q185 270 232 256 Z" fill="url(#brancheBas)" />
+            <path d="M130 125 L42 206 Q85 220 130 208 Q175 220 218 206 Z" fill="url(#brancheMilieu)" />
+            <path d="M130 80 L60 154 Q95 166 130 156 Q165 166 200 154 Z" fill="url(#brancheHaut)" />
+            <path d="M130 48 L78 106 Q105 116 130 108 Q155 116 182 106 Z" fill="url(#brancheHaut)" />
 
-            <!-- Guirlande 1 : jaune + rouge -->
-            <path d="M88 95 Q135 112 175 98" fill="none" stroke="#ffd32a" stroke-width="2" stroke-dasharray="3,8" opacity="0.9">
-              <animate attributeName="opacity" values="0.3;1;0.3" dur="1.4s" begin="0s" repeatCount="indefinite" />
-            </path>
-            <path d="M88 95 Q135 112 175 98" fill="none" stroke="#ff3b30" stroke-width="2" stroke-dasharray="3,8" stroke-dashoffset="-4" opacity="0.9">
-              <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" begin="0s" repeatCount="indefinite" />
-            </path>
+            <!-- GROUPE DES GUIRLANDES (pour le bouton Guirlandes) -->
+            <g class="guirlandes">
 
-            <!-- Guirlande 2 : orange + bleu -->
-            <path d="M65 148 Q130 172 195 150" fill="none" stroke="#ff9500" stroke-width="2.5" stroke-dasharray="3,8" opacity="0.9">
-              <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" begin="0.3s" repeatCount="indefinite" />
-            </path>
-            <path d="M65 148 Q130 172 195 150" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-dasharray="3,8" stroke-dashoffset="-4" opacity="0.9">
-              <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" begin="0.3s" repeatCount="indefinite" />
-            </path>
+              <!-- Guirlande 1 : jaune + rouge -->
+              <path d="M88 95 Q135 112 175 98" fill="none" stroke="#ffd32a" stroke-width="2" stroke-dasharray="3,8" opacity="0.9">
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="1.4s" begin="0s" repeatCount="indefinite" />
+              </path>
+              <path d="M88 95 Q135 112 175 98" fill="none" stroke="#ff3b30" stroke-width="2" stroke-dasharray="3,8" stroke-dashoffset="-4" opacity="0.9">
+                <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" begin="0s" repeatCount="indefinite" />
+              </path>
 
-            <!-- Guirlande 3 : vert + jaune -->
-            <path d="M48 200 Q130 228 212 202" fill="none" stroke="#30d158" stroke-width="2.5" stroke-dasharray="3,8" opacity="0.9">
-              <animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" begin="0.6s" repeatCount="indefinite" />
-            </path>
-            <path d="M48 200 Q130 228 212 202" fill="none" stroke="#ffd32a" stroke-width="2.5" stroke-dasharray="3,8" stroke-dashoffset="-4" opacity="0.9">
-              <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" begin="0.6s" repeatCount="indefinite" />
-            </path>
+              <!-- Guirlande 2 : orange + bleu -->
+              <path d="M65 148 Q130 172 195 150" fill="none" stroke="#ff9500" stroke-width="2.5" stroke-dasharray="3,8" opacity="0.9">
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" begin="0.3s" repeatCount="indefinite" />
+              </path>
+              <path d="M65 148 Q130 172 195 150" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-dasharray="3,8" stroke-dashoffset="-4" opacity="0.9">
+                <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" begin="0.3s" repeatCount="indefinite" />
+              </path>
 
-            <!-- Guirlande 4 : rouge + bleu -->
-            <path d="M38 248 Q130 274 222 248" fill="none" stroke="#ff3b30" stroke-width="3" stroke-dasharray="3,8" opacity="0.9">
-              <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="0.9s" repeatCount="indefinite" />
-            </path>
-            <path d="M38 248 Q130 274 222 248" fill="none" stroke="#0a84ff" stroke-width="3" stroke-dasharray="3,8" stroke-dashoffset="-4" opacity="0.9">
-              <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="0.9s" repeatCount="indefinite" />
-            </path>
+              <!-- Guirlande 3 : vert + jaune -->
+              <path d="M48 200 Q130 228 212 202" fill="none" stroke="#30d158" stroke-width="2.5" stroke-dasharray="3,8" opacity="0.9">
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" begin="0.6s" repeatCount="indefinite" />
+              </path>
+              <path d="M48 200 Q130 228 212 202" fill="none" stroke="#ffd32a" stroke-width="2.5" stroke-dasharray="3,8" stroke-dashoffset="-4" opacity="0.9">
+                <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" begin="0.6s" repeatCount="indefinite" />
+              </path>
 
+              <!-- Guirlande 4 : rouge + bleu -->
+              <path d="M38 248 Q130 274 222 248" fill="none" stroke="#ff3b30" stroke-width="3" stroke-dasharray="3,8" opacity="0.9">
+                <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="0.9s" repeatCount="indefinite" />
+              </path>
+              <path d="M38 248 Q130 274 222 248" fill="none" stroke="#0a84ff" stroke-width="3" stroke-dasharray="3,8" stroke-dashoffset="-4" opacity="0.9">
+                <animate attributeName="opacity" values="1;0.3;1" dur="2s" begin="0.9s" repeatCount="indefinite" />
+              </path>
+
+            </g>
+
+            <!-- Boules 3D -->
+            <g class="boule-3d"><circle cx="108" cy="90" r="8" fill="var(--boule-1)" /><circle cx="108" cy="90" r="8" fill="url(#reflet3D)" /></g>
+            <g class="boule-3d"><circle cx="152" cy="94" r="8" fill="var(--boule-2)" /><circle cx="152" cy="94" r="8" fill="url(#reflet3D)" /></g>
+            
+            <g class="boule-3d"><circle cx="88" cy="142" r="9.5" fill="var(--boule-3)" /><circle cx="88" cy="142" r="9.5" fill="url(#reflet3D)" /></g>
+            <g class="boule-3d"><circle cx="132" cy="138" r="9.5" fill="var(--boule-1)" /><circle cx="132" cy="138" r="9.5" fill="url(#reflet3D)" /></g>
+            <g class="boule-3d"><circle cx="172" cy="146" r="9.5" fill="var(--boule-2)" /><circle cx="172" cy="146" r="9.5" fill="url(#reflet3D)" /></g>
+
+            <g class="boule-3d"><circle cx="74" cy="194" r="11" fill="var(--boule-2)" /><circle cx="74" cy="194" r="11" fill="url(#reflet3D)" /></g>
+            <g class="boule-3d"><circle cx="115" cy="190" r="11" fill="var(--boule-3)" /><circle cx="115" cy="190" r="11" fill="url(#reflet3D)" /></g>
+            <g class="boule-3d"><circle cx="155" cy="196" r="11" fill="var(--boule-1)" /><circle cx="155" cy="196" r="11" fill="url(#reflet3D)" /></g>
+            <g class="boule-3d"><circle cx="190" cy="192" r="10" fill="var(--boule-3)" /><circle cx="190" cy="192" r="10" fill="url(#reflet3D)" /></g>
+
+            <g class="boule-3d"><circle cx="62" cy="242" r="12" fill="var(--boule-1)" /><circle cx="62" cy="242" r="12" fill="url(#reflet3D)" /></g>
+            <g class="boule-3d"><circle cx="105" cy="246" r="12" fill="var(--boule-2)" /><circle cx="105" cy="246" r="12" fill="url(#reflet3D)" /></g>
+            <g class="boule-3d"><circle cx="152" cy="244" r="12" fill="var(--boule-3)" /><circle cx="152" cy="244" r="12" fill="url(#reflet3D)" /></g>
+            <g class="boule-3d"><circle cx="198" cy="240" r="12" fill="var(--boule-2)" /><circle cx="198" cy="240" r="12" fill="url(#reflet3D)" /></g>
           </g>
 
-          <!-- Boules 3D -->
-          <g class="boule-3d"><circle cx="108" cy="90" r="8" fill="var(--boule-1)" /><circle cx="108" cy="90" r="8" fill="url(#reflet3D)" /></g>
-          <g class="boule-3d"><circle cx="152" cy="94" r="8" fill="var(--boule-2)" /><circle cx="152" cy="94" r="8" fill="url(#reflet3D)" /></g>
-          
-          <g class="boule-3d"><circle cx="88" cy="142" r="9.5" fill="var(--boule-3)" /><circle cx="88" cy="142" r="9.5" fill="url(#reflet3D)" /></g>
-          <g class="boule-3d"><circle cx="132" cy="138" r="9.5" fill="var(--boule-1)" /><circle cx="132" cy="138" r="9.5" fill="url(#reflet3D)" /></g>
-          <g class="boule-3d"><circle cx="172" cy="146" r="9.5" fill="var(--boule-2)" /><circle cx="172" cy="146" r="9.5" fill="url(#reflet3D)" /></g>
-
-          <g class="boule-3d"><circle cx="74" cy="194" r="11" fill="var(--boule-2)" /><circle cx="74" cy="194" r="11" fill="url(#reflet3D)" /></g>
-          <g class="boule-3d"><circle cx="115" cy="190" r="11" fill="var(--boule-3)" /><circle cx="115" cy="190" r="11" fill="url(#reflet3D)" /></g>
-          <g class="boule-3d"><circle cx="155" cy="196" r="11" fill="var(--boule-1)" /><circle cx="155" cy="196" r="11" fill="url(#reflet3D)" /></g>
-          <g class="boule-3d"><circle cx="190" cy="192" r="10" fill="var(--boule-3)" /><circle cx="190" cy="192" r="10" fill="url(#reflet3D)" /></g>
-
-          <g class="boule-3d"><circle cx="62" cy="242" r="12" fill="var(--boule-1)" /><circle cx="62" cy="242" r="12" fill="url(#reflet3D)" /></g>
-          <g class="boule-3d"><circle cx="105" cy="246" r="12" fill="var(--boule-2)" /><circle cx="105" cy="246" r="12" fill="url(#reflet3D)" /></g>
-          <g class="boule-3d"><circle cx="152" cy="244" r="12" fill="var(--boule-3)" /><circle cx="152" cy="244" r="12" fill="url(#reflet3D)" /></g>
-          <g class="boule-3d"><circle cx="198" cy="240" r="12" fill="var(--boule-2)" /><circle cx="198" cy="240" r="12" fill="url(#reflet3D)" /></g>
-        </g>
-
-        <!-- LOGO D'ORIGINE + GRAND HALO LUMINEUX -->
-        <g id="groupe-etoile" class="etoile-groupe" onclick="activerEtoile()">
-          <!-- Grand halo doux qui rayonne largement sur le sapin -->
-          <circle class="halo-lumiere" cx="130" cy="18" r="140" fill="url(#haloEtoile)" />
-          
-          <!-- Vérifie sur GitHub si ton nouveau fichier détouré finit par .png ou .jpg -->
-          <g class="etoile-logo">
-            <image 
-              href="https://mverquin-stjo.github.io/snt_test_noel/LOGO_SaintJOSEPH.jpg" 
-              x="82" y="-12" width="96" height="62" 
-              preserveAspectRatio="xMidYMid meet" />
+          <!-- LOGO D'ORIGINE + GRAND HALO LUMINEUX -->
+          <g id="groupe-etoile" class="etoile-groupe" onclick="activerEtoile()">
+            <!-- Grand halo doux qui rayonne largement sur le sapin -->
+            <circle class="halo-lumiere" cx="130" cy="18" r="140" fill="url(#haloEtoile)" />
+            
+            <!-- Vérifie sur GitHub si ton nouveau fichier détouré finit par .png ou .jpg -->
+            <g class="etoile-logo">
+              <image 
+                href="https://mverquin-stjo.github.io/snt_test_noel/LOGO_SaintJOSEPH.jpg" 
+                x="82" y="-12" width="96" height="62" 
+                preserveAspectRatio="xMidYMid meet" />
+            </g>
           </g>
-        </g>
-      </svg>
+        </svg>
 
+      </div>
+
+      <!-- 3. BOUTONS INTERACTIFS -->
+      <div class="boutons">
+        <button id="btn-boules" class="btn-secondaire" onclick="toggleBoules()">✨ Boules</button>
+        <button id="btn-guirlandes" class="btn-secondaire" onclick="toggleGuirlandes()">💡 Guirlandes</button>
+        <button id="btn-etoile" class="btn-secondaire" onclick="activerEtoile()">⭐ Étoile</button>
+        <button id="btn-train" class="btn-secondaire actif" onclick="toggleTrain()">🚂 Train en marche</button>
+      </div>
+
+      <!-- 4. SIGNATURE UNIQUE EN BAS -->
+      <footer>Projet SNT • Lycée Saint-Joseph Hazebrouck • 2GT</footer>
     </div>
 
-    <!-- 3. BOUTONS INTERACTIFS -->
-    <div class="boutons">
-      <button id="btn-boules" class="btn-secondaire" onclick="toggleBoules()">✨ Boules</button>
-      <button id="btn-guirlandes" class="btn-secondaire" onclick="toggleGuirlandes()">💡 Guirlandes</button>
-      <button id="btn-etoile" class="btn-secondaire" onclick="activerEtoile()">⭐ Étoile</button>
-      <button id="btn-train" class="btn-secondaire actif" onclick="toggleTrain()">🚂 Train en marche</button>
-    </div>
+    <!-- ===================== CARTE MUSIQUE (à gauche) ===================== -->
+    <aside class="carte carte-musique" id="carte-musique">
 
-    <!-- 4. SIGNATURE UNIQUE EN BAS -->
-    <footer>Projet SNT • Lycée Saint-Joseph Hazebrouck • 2GT</footer>
+      <div class="musique-entete"><span class="point"></span>En lecture</div>
+
+      <div class="pochette">
+        🎄
+        <div class="equalizer"><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="infos-piste">
+        <div class="titre-piste" id="titre-piste">...</div>
+        <div class="artiste-piste" id="artiste-piste">...</div>
+      </div>
+
+      <!-- Barre de progression : avancer / reculer dans la musique -->
+      <div class="progression-ligne">
+        <span class="temps" id="temps-actuel">0:00</span>
+        <input type="range" class="barre" id="progression" min="0" max="100" step="0.1" value="0" aria-label="Position dans la musique">
+        <span class="temps droite" id="temps-total">0:00</span>
+      </div>
+
+      <!-- Contrôles : précédent / lecture-pause / suivant -->
+      <div class="controles">
+        <button class="ctrl" id="btn-prec" aria-label="Piste précédente">
+          <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
+        </button>
+        <button class="ctrl play" id="btn-lecture" aria-label="Lecture / Pause"></button>
+        <button class="ctrl" id="btn-suiv" aria-label="Piste suivante">
+          <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
+        </button>
+      </div>
+
+      <!-- Volume -->
+      <div class="volume-ligne">
+        <button class="btn-volume" id="btn-volume" aria-label="Couper le son">🔉</button>
+        <input type="range" class="barre" id="volume" min="0" max="100" value="50" aria-label="Volume">
+      </div>
+
+      <div class="statut-musique" id="statut-musique"></div>
+    </aside>
+
+    <!-- ===================== CARTE LISTE DE NOËL (à droite) ===================== -->
+    <aside class="carte carte-liste" id="carte-liste">
+
+      <!-- Décompte jusqu'à Noël -->
+      <div class="liste-entete">🎄 Plus que...</div>
+      <div class="decompte" id="decompte">
+        <div class="bloc"><span class="chiffre" id="d-jours">--</span><span class="libelle">Jours</span></div>
+        <div class="bloc"><span class="chiffre" id="d-heures">--</span><span class="libelle">Heures</span></div>
+        <div class="bloc"><span class="chiffre" id="d-minutes">--</span><span class="libelle">Min</span></div>
+        <div class="bloc"><span class="chiffre" id="d-secondes">--</span><span class="libelle">Sec</span></div>
+      </div>
+
+      <div class="separateur"></div>
+
+      <!-- Liste de Noël interactive -->
+      <div class="liste-titre">🎁 Ma liste de Noël</div>
+
+      <div class="ajout-ligne">
+        <input type="text" id="champ-cadeau" placeholder="Ajouter un cadeau..." maxlength="60" autocomplete="off">
+        <button class="btn-ajouter" id="btn-ajouter" aria-label="Ajouter à la liste">＋ Ajouter</button>
+      </div>
+
+      <div class="liste-progression">
+        <div class="texte-prog" id="texte-prog">0 / 0 cochés</div>
+        <div class="fond-prog"><div class="remplissage" id="remplissage"></div></div>
+      </div>
+
+      <ul class="liste-cadeaux" id="liste-cadeaux"></ul>
+
+      <div class="liste-actions">
+        <button class="btn-nettoyer" id="btn-nettoyer">Supprimer les cadeaux cochés</button>
+      </div>
+    </aside>
+
   </div>
 
   <script>
@@ -482,103 +1024,335 @@
     for(let i=0;i<300;i++){const s=document.createElement('div');s.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;pointer-events:none;z-index:0`;s.animate([{opacity:.15},{opacity:1},{opacity:.15}],{duration:1500+Math.random()*3000,delay:Math.random()*3000,iterations:Infinity});document.body.appendChild(s);}
     animerTrain();
 
-    /* ---------- MÉLODIE DE NOËL + BOUTON + VOLUME (tout-en-un) ---------- */
-
-    // 1) Style du curseur de volume
-    const styleMusique = document.createElement('style');
-    styleMusique.textContent = `
-      .volume-zone { margin-top: 12px; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
-      .volume-zone input[type="range"] { width: 140px; accent-color: #f7b731; cursor: pointer; }
-    `;
-    document.head.appendChild(styleMusique);
-
-    // 2) Bouton Musique (créé seulement s'il n'existe pas déjà)
-    if (!document.getElementById('btn-musique')) {
-      const btn = document.createElement('button');
-      btn.id = 'btn-musique';
-      btn.className = 'btn-secondaire';
-      btn.textContent = '🎵 Musique';
-      btn.onclick = toggleMusique;
-      document.querySelector('.boutons').appendChild(btn);
-    }
-
-    // 3) Curseur de volume (créé seulement s'il n'existe pas déjà)
-    if (!document.getElementById('volume')) {
-      const zone = document.createElement('div');
-      zone.className = 'volume-zone';
-      zone.innerHTML = '🔈 <input type="range" id="volume" min="0" max="100" value="50"> 🔊';
-      document.querySelector('.boutons').after(zone);
-      document.getElementById('volume').oninput = (e) => changerVolume(e.target.value);
-    }
-
-    // 4) Mélodie : Jingle Bells
-    const TEMPO = 0.42; // durée d'un temps en secondes (plus petit = plus rapide)
-    const NOTES = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392.00 };
-
-    // [note, durée en temps]
-    const MELODIE = [
-      ['E',1],['E',1],['E',2],  ['E',1],['E',1],['E',2],
-      ['E',1],['G',1],['C',1.5],['D',0.5], ['E',4],
-      ['F',1],['F',1],['F',1.5],['F',0.5], ['F',1],['E',1],['E',1],['E',0.5],['E',0.5],
-      ['E',1],['D',1],['D',1],['E',1], ['D',2],['G',2]
+    /* =====================================================================
+       LECTEUR DE MUSIQUE (style Spotify)
+       - Pour ajouter une musique : ajoute une ligne dans la liste "pistes"
+       - "fichier" = chemin SANS l'extension (le navigateur teste mp3, wav, ogg...)
+       ===================================================================== */
+    const pistes = [
+      { nom: "Vive le vent", artiste: "Chant de Noël", fichier: "Musique/vive_le_vent" }
     ];
 
-    let audioCtx = null;
-    let gainMaitre = null;
-    let timerBoucle = null;
-    let melodieActive = false;
+    const formatsAudio = [
+      { ext: "mp3",  type: "audio/mpeg" },
+      { ext: "wav",  type: "audio/wav"  },
+      { ext: "ogg",  type: "audio/ogg"  },
+      { ext: "m4a",  type: "audio/mp4"  },
+      { ext: "flac", type: "audio/flac" }
+    ];
 
-    function jouerNote(freq, debut, duree) {
-      [[freq, 'triangle', 0.5], [freq * 2, 'sine', 0.15]].forEach(([f, type, niveau]) => {
-        const osc = audioCtx.createOscillator();
-        const env = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = f;
-        env.gain.setValueAtTime(0.0001, debut);
-        env.gain.exponentialRampToValueAtTime(niveau, debut + 0.02);
-        env.gain.exponentialRampToValueAtTime(0.0001, debut + duree * 0.95);
-        osc.connect(env);
-        env.connect(gainMaitre);
-        osc.start(debut);
-        osc.stop(debut + duree);
-      });
+    const ICONE_PLAY  = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    const ICONE_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+
+    const musique        = document.getElementById('musique');
+    const carteMusique   = document.getElementById('carte-musique');
+    const btnLecture     = document.getElementById('btn-lecture');
+    const btnPrec        = document.getElementById('btn-prec');
+    const btnSuiv        = document.getElementById('btn-suiv');
+    const btnVolume      = document.getElementById('btn-volume');
+    const curseurVolume  = document.getElementById('volume');
+    const barreProgress  = document.getElementById('progression');
+    const titrePiste     = document.getElementById('titre-piste');
+    const artistePiste   = document.getElementById('artiste-piste');
+    const tempsActuel    = document.getElementById('temps-actuel');
+    const tempsTotal     = document.getElementById('temps-total');
+    const statutMusique  = document.getElementById('statut-musique');
+
+    let pisteActuelle = 0;
+    let glisseProgression = false; // vrai quand on déplace la barre
+    let volumeAvantMuet = 50;
+
+    // Une seule piste : elle se répète en boucle. Plusieurs pistes : on enchaîne.
+    musique.loop = (pistes.length === 1);
+    musique.volume = curseurVolume.value / 100;
+
+    // Colore la partie gauche d'une barre (progression ou volume)
+    function colorerBarre(barre) {
+      const pct = ((barre.value - barre.min) / (barre.max - barre.min)) * 100;
+      barre.style.setProperty('--pct', pct + '%');
     }
 
-    function programmerBoucle(debut) {
-      if (!audioCtx) return;
-      let t = debut;
-      MELODIE.forEach(([nom, temps]) => {
-        jouerNote(NOTES[nom], t, temps * TEMPO);
-        t += temps * TEMPO;
-      });
-      // Programme la répétition 1 seconde avant la fin
-      const delai = Math.max(0, (t - audioCtx.currentTime - 1) * 1000);
-      timerBoucle = setTimeout(() => programmerBoucle(t), delai);
+    // Secondes -> "m:ss"
+    function formaterTemps(secondes) {
+      if (!isFinite(secondes) || secondes < 0) return "0:00";
+      const m = Math.floor(secondes / 60);
+      const s = Math.floor(secondes % 60);
+      return m + ":" + String(s).padStart(2, '0');
     }
 
-    function toggleMusique() {
-      const bouton = document.getElementById('btn-musique');
-      melodieActive = !melodieActive;
+    // Met à jour le bouton lecture/pause et l'animation de la carte
+    function majInterface() {
+      const enCours = !musique.paused;
+      btnLecture.innerHTML = enCours ? ICONE_PAUSE : ICONE_PLAY;
+      carteMusique.classList.toggle('joue', enCours);
+    }
 
-      if (melodieActive) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        gainMaitre = audioCtx.createGain();
-        gainMaitre.gain.value = document.getElementById('volume').value / 100 * 0.5;
-        gainMaitre.connect(audioCtx.destination);
-        programmerBoucle(audioCtx.currentTime + 0.1);
-        bouton.textContent = '⏸️ Musique';
+    // Charge une piste
+    function chargerPiste(index, lire) {
+      pisteActuelle = index;
+      const piste = pistes[index];
+      statutMusique.textContent = '';
+
+      musique.innerHTML = '';
+      formatsAudio.forEach((f, i) => {
+        const source = document.createElement('source');
+        source.src = encodeURI(piste.fichier + '.' + f.ext);
+        source.type = f.type;
+        // Si le dernier format échoue aussi, aucun fichier n'a été trouvé
+        if (i === formatsAudio.length - 1) {
+          source.addEventListener('error', () => {
+            statutMusique.textContent = "⚠️ Fichier introuvable : " + piste.fichier;
+          });
+        }
+        musique.appendChild(source);
+      });
+      musique.load();
+
+      titrePiste.textContent = piste.nom;
+      artistePiste.textContent = piste.artiste;
+
+      barreProgress.value = 0;
+      colorerBarre(barreProgress);
+      tempsActuel.textContent = "0:00";
+      tempsTotal.textContent = "0:00";
+
+      if (lire) musique.play().catch(() => {});
+      majInterface();
+    }
+
+    // Lecture / pause
+    function toggleLecture() {
+      if (musique.paused) {
+        musique.play().catch(() => {});
       } else {
-        clearTimeout(timerBoucle);
-        if (audioCtx) audioCtx.close();
-        audioCtx = null;
-        bouton.textContent = '🎵 Musique';
+        musique.pause();
       }
-      bouton.classList.toggle('actif', melodieActive);
     }
 
-    function changerVolume(valeur) {
-      if (gainMaitre) gainMaitre.gain.value = valeur / 100 * 5;
+    // Piste suivante (s'il n'y en a qu'une, on la relance)
+    function pisteSuivante() {
+      const jouait = !musique.paused;
+      if (pistes.length === 1) {
+        musique.currentTime = 0;
+        return;
+      }
+      chargerPiste((pisteActuelle + 1) % pistes.length, jouait);
     }
+
+    // Piste précédente (si on a dépassé 3 s, on revient au début de la piste)
+    function pistePrecedente() {
+      const jouait = !musique.paused;
+      if (musique.currentTime > 3 || pistes.length === 1) {
+        musique.currentTime = 0;
+        return;
+      }
+      chargerPiste((pisteActuelle - 1 + pistes.length) % pistes.length, jouait);
+    }
+
+    btnLecture.addEventListener('click', toggleLecture);
+    btnSuiv.addEventListener('click', pisteSuivante);
+    btnPrec.addEventListener('click', pistePrecedente);
+
+    musique.addEventListener('play', majInterface);
+    musique.addEventListener('pause', majInterface);
+    musique.addEventListener('ended', () => { if (pistes.length > 1) pisteSuivante(); });
+
+    /* ----- VOLUME ----- */
+    function majIconeVolume() {
+      const v = Number(curseurVolume.value);
+      btnVolume.textContent = v === 0 ? '🔇' : (v < 40 ? '🔈' : (v < 75 ? '🔉' : '🔊'));
+    }
+
+    curseurVolume.addEventListener('input', () => {
+      musique.volume = curseurVolume.value / 100;
+      colorerBarre(curseurVolume);
+      majIconeVolume();
+    });
+
+    // Clic sur l'icône : couper / remettre le son
+    btnVolume.addEventListener('click', () => {
+      if (Number(curseurVolume.value) > 0) {
+        volumeAvantMuet = curseurVolume.value;
+        curseurVolume.value = 0;
+      } else {
+        curseurVolume.value = volumeAvantMuet || 50;
+      }
+      musique.volume = curseurVolume.value / 100;
+      colorerBarre(curseurVolume);
+      majIconeVolume();
+    });
+
+    /* ----- BARRE DE PROGRESSION ----- */
+    musique.addEventListener('loadedmetadata', () => {
+      tempsTotal.textContent = formaterTemps(musique.duration);
+    });
+    musique.addEventListener('durationchange', () => {
+      tempsTotal.textContent = formaterTemps(musique.duration);
+    });
+
+    // Pendant la lecture, la barre avance toute seule (sauf si on la déplace)
+    musique.addEventListener('timeupdate', () => {
+      if (glisseProgression || !musique.duration) return;
+      barreProgress.value = (musique.currentTime / musique.duration) * 100;
+      colorerBarre(barreProgress);
+      tempsActuel.textContent = formaterTemps(musique.currentTime);
+    });
+
+    ['pointerdown', 'touchstart', 'mousedown'].forEach((evt) => {
+      barreProgress.addEventListener(evt, () => { glisseProgression = true; });
+    });
+
+    // On déplace la barre : la musique saute à l'endroit choisi
+    barreProgress.addEventListener('input', () => {
+      colorerBarre(barreProgress);
+      if (!musique.duration) return;
+      const nouveauTemps = (barreProgress.value / 100) * musique.duration;
+      tempsActuel.textContent = formaterTemps(nouveauTemps);
+      musique.currentTime = nouveauTemps;
+    });
+
+    ['pointerup', 'touchend', 'mouseup', 'change'].forEach((evt) => {
+      barreProgress.addEventListener(evt, () => { glisseProgression = false; });
+    });
+
+    // Démarrage : on prépare la première piste (sans la lancer)
+    colorerBarre(curseurVolume);
+    majIconeVolume();
+    chargerPiste(0, false);
+
+    /* =====================================================================
+       DÉCOMPTE JUSQU'AU 25 DÉCEMBRE 2026
+       ===================================================================== */
+    const dateNoel = new Date(2026, 11, 25, 0, 0, 0); // mois 11 = décembre
+
+    function majDecompte() {
+      const reste = dateNoel - new Date();
+
+      if (reste <= 0) {
+        document.getElementById('decompte').innerHTML =
+          '<div class="decompte-fin">🎅 C\'est Noël ! 🎁</div>';
+        return;
+      }
+
+      const jours    = Math.floor(reste / (1000 * 60 * 60 * 24));
+      const heures   = Math.floor((reste / (1000 * 60 * 60)) % 24);
+      const minutes  = Math.floor((reste / (1000 * 60)) % 60);
+      const secondes = Math.floor((reste / 1000) % 60);
+
+      document.getElementById('d-jours').textContent    = jours;
+      document.getElementById('d-heures').textContent   = String(heures).padStart(2, '0');
+      document.getElementById('d-minutes').textContent  = String(minutes).padStart(2, '0');
+      document.getElementById('d-secondes').textContent = String(secondes).padStart(2, '0');
+    }
+
+    majDecompte();
+    setInterval(majDecompte, 1000);
+
+    /* =====================================================================
+       LISTE DE NOËL INTERACTIVE
+       - Ajouter un cadeau (bouton ou touche Entrée)
+       - Cliquer sur le rond pour cocher / décocher
+       - ✕ pour supprimer un élément
+       - La liste est sauvegardée dans le navigateur (elle revient au rechargement)
+       ===================================================================== */
+    const champCadeau   = document.getElementById('champ-cadeau');
+    const btnAjouter    = document.getElementById('btn-ajouter');
+    const btnNettoyer   = document.getElementById('btn-nettoyer');
+    const listeCadeaux  = document.getElementById('liste-cadeaux');
+    const texteProg     = document.getElementById('texte-prog');
+    const remplissage   = document.getElementById('remplissage');
+
+    const CLE_STOCKAGE = 'listeNoelCyril';
+    let cadeaux = [];   // chaque élément : { id, texte, fait }
+
+    function sauvegarder() {
+      try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(cadeaux)); } catch (e) {}
+    }
+
+    function charger() {
+      try {
+        const donnees = JSON.parse(localStorage.getItem(CLE_STOCKAGE));
+        if (Array.isArray(donnees)) cadeaux = donnees;
+      } catch (e) { cadeaux = []; }
+    }
+
+    function afficherListe() {
+      listeCadeaux.innerHTML = '';
+
+      if (cadeaux.length === 0) {
+        const vide = document.createElement('li');
+        vide.className = 'liste-vide';
+        vide.textContent = 'Ta liste est vide : ajoute ton premier cadeau !';
+        listeCadeaux.appendChild(vide);
+      }
+
+      cadeaux.forEach((c) => {
+        const li = document.createElement('li');
+        li.className = 'item' + (c.fait ? ' fait' : '');
+
+        const coche = document.createElement('button');
+        coche.className = 'coche';
+        coche.textContent = '✓';
+        coche.setAttribute('aria-label', c.fait ? 'Décocher' : 'Cocher');
+        coche.addEventListener('click', () => {
+          c.fait = !c.fait;
+          sauvegarder();
+          afficherListe();
+        });
+
+        const texte = document.createElement('span');
+        texte.className = 'texte';
+        texte.textContent = c.texte;
+
+        const suppr = document.createElement('button');
+        suppr.className = 'suppr';
+        suppr.textContent = '✕';
+        suppr.setAttribute('aria-label', 'Supprimer');
+        suppr.addEventListener('click', () => {
+          cadeaux = cadeaux.filter((x) => x.id !== c.id);
+          sauvegarder();
+          afficherListe();
+        });
+
+        li.append(coche, texte, suppr);
+        listeCadeaux.appendChild(li);
+      });
+
+      // Progression : x / y cochés
+      const total = cadeaux.length;
+      const faits = cadeaux.filter((c) => c.fait).length;
+      texteProg.textContent = total === 0
+        ? '0 / 0 cochés'
+        : (faits === total ? '🎉 Tout est coché !  ' : '') + faits + ' / ' + total + ' cochés';
+      remplissage.style.width = (total === 0 ? 0 : (faits / total) * 100) + '%';
+      btnNettoyer.style.visibility = faits > 0 ? 'visible' : 'hidden';
+    }
+
+    function ajouterCadeau() {
+      const texte = champCadeau.value.trim();
+      if (texte === '') { champCadeau.focus(); return; }
+      cadeaux.push({ id: Date.now() + Math.random(), texte: texte, fait: false });
+      champCadeau.value = '';
+      sauvegarder();
+      afficherListe();
+      champCadeau.focus();
+      // Fait défiler la liste jusqu'au dernier élément ajouté
+      listeCadeaux.scrollTop = listeCadeaux.scrollHeight;
+    }
+
+    btnAjouter.addEventListener('click', ajouterCadeau);
+    champCadeau.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') ajouterCadeau();
+    });
+
+    btnNettoyer.addEventListener('click', () => {
+      cadeaux = cadeaux.filter((c) => !c.fait);
+      sauvegarder();
+      afficherListe();
+    });
+
+    charger();
+    afficherListe();
     
   </script>
 </body>
