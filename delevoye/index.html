@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeux Noël - Maxence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --vert: #17633b;
+  --or: #ffd76a;
+  --rouge: #e63946;
+  --bleu: #368bdb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+  color: white;
+  font-family: Poppins, sans-serif;
+  background: radial-gradient(circle at top, #285c4b, #071510 85%);
+}
+
+#neige {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.flocon {
+  position: absolute;
+  top: -30px;
+  color: white;
+  text-shadow: 0 0 8px white;
+  animation: chute linear infinite;
+}
+
+@keyframes chute {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.carte {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 18px;
+  text-align: center;
+  border: 2px solid rgba(255,215,106,.65);
+  border-radius: 30px;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 60px #0009, 0 0 25px #ffd76a33;
+}
+
+h1 {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 2.8rem;
+  color: var(--or);
+  text-shadow: 0 0 15px #ffd76a;
+  margin-bottom: 10px;
+}
+
+.message {
+  font-size: .9rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.scene {
+  position: relative;
+  width: 280px;
+  height: 340px;
+  margin: auto;
+}
+
+.sapin {
+  width: 260px;
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+  filter: drop-shadow(0 12px 15px #0008);
+  cursor: pointer;
+}
+
+.rails {
+  position: absolute;
+  bottom: 14px;
+  left: 10px;
+  width: 260px;
+  height: 54px;
+  border: 3px dashed #ffd76a99;
+  border-radius: 50%;
+}
+
+.wagon {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  font-size: 25px;
+  pointer-events: none;
+}
+
+.boule-3d {
+  transition: filter .4s;
+}
+
+.boules-allumees .boule-3d {
+  filter: drop-shadow(0 0 9px white) brightness(1.5);
+}
+
+.halo {
+  transform-origin: 130px 18px;
+  animation: halo 3s infinite alternate;
+}
+
+@keyframes halo {
+  to { transform: scale(1.15); opacity: .8; }
+}
+
+.etoile-logo {
+  transform-origin: 130px 20px;
+  animation: etoile 2s infinite alternate;
+}
+
+@keyframes etoile {
+  to { filter: drop-shadow(0 0 18px gold); transform: scale(1.07); }
+}
+
+.mode-etincelant .etoile-logo {
+  animation: couleurs 2s infinite linear;
+}
+
+@keyframes couleurs {
+  50% { filter: hue-rotate(180deg) brightness(1.5); }
+}
+
+.boutons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+button {
+  padding: 10px 14px;
+  border: 1px solid #ffffff44;
+  border-radius: 30px;
+  background: linear-gradient(135deg,#e55039,#a82317);
+  color: white;
+  font-family: Poppins,sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.btn-secondaire {
+  background: #ffffff20;
+}
+
+button.actif {
+  background: linear-gradient(135deg,#f7b731,#fa8231);
+  color: #222;
+}
+
+footer {
+  margin-top: 20px;
+  font-size: .72rem;
+  color: #ffffffaa;
+}
+
+@media(max-width:380px) {
+  h1 { font-size: 2.3rem; }
+}
+</style>
+</head>
+
+<body>
+<div id="neige"></div>
+
+<div class="carte">
+<h1>Joyeux Noël !</h1>
+
+<p class="message">
+<strong>Maxence</strong> vous souhaite de merveilleuses fêtes de fin d'année !
+</p>
+
+<div class="scene" id="scene">
+<div class="rails"></div>
+
+<svg id="sapin" class="sapin" viewBox="0 0 260 310">
+<defs>
+<linearGradient id="vert1" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#54c47a"/>
+<stop offset="100%" stop-color="#10532e"/>
+</linearGradient>
+
+<linearGradient id="vert2" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#40ad68"/>
+<stop offset="100%" stop-color="#06301b"/>
+</linearGradient>
+
+<radialGradient id="reflet" cx="30%" cy="25%" r="75%">
+<stop offset="0%" stop-color="white"/>
+<stop offset="35%" stop-color="#ffffff55"/>
+<stop offset="100%" stop-color="#00000077"/>
+</radialGradient>
+
+<radialGradient id="halo">
+<stop offset="0%" stop-color="white" stop-opacity=".8"/>
+<stop offset="40%" stop-color="gold" stop-opacity=".4"/>
+<stop offset="100%" stop-color="gold" stop-opacity="0"/>
+</radialGradient>
+</defs>
+
+<ellipse cx="130" cy="289" rx="85" ry="11" fill="#000" opacity=".4"/>
+<rect x="115" y="248" width="30" height="40" rx="4" fill="#70452d"/>
+
+<g onclick="toggleBoules()">
+
+<!-- Branches détaillées -->
+<path d="M130 32 L82 101 Q99 110 130 105 Q161 110 178 101Z" fill="url(#vert1)"/>
+<path d="M130 68 L59 158 Q93 169 130 158 Q167 169 201 158Z" fill="url(#vert1)"/>
+<path d="M130 115 L39 212 Q81 227 130 211 Q179 227 221 212Z" fill="url(#vert2)"/>
+<path d="M130 165 L19 260 Q77 278 130 259 Q183 278 241 260Z" fill="url(#vert2)"/>
+
+<!-- Aiguilles -->
+<g stroke="#86d69c" stroke-width="1.5" fill="none" opacity=".7">
+<path d="M100 83 l-12 -8 M107 88 l-13 -2 M150 84 l13 -9 M157 90 l13 -2"/>
+<path d="M87 139 l-15 -8 M95 146 l-17 1 M164 143 l16 -9 M173 148 l18 1"/>
+<path d="M70 192 l-18 -9 M82 201 l-20 1 M176 198 l19 -9 M188 205 l18 1"/>
+<path d="M53 244 l-20 -9 M68 253 l-20 1 M190 250 l20 -10 M207 255 l20 1"/>
+</g>
+
+<!-- Neige sur les branches -->
+<g fill="#eafaff">
+<path d="M96 99 Q113 107 130 103 Q147 107 164 99 Q148 114 130 108 Q111 114 96 99Z"/>
+<path d="M72 153 Q101 165 130 157 Q159 165 188 153 Q165 173 130 166 Q95 173 72 153Z"/>
+<path d="M54 207 Q91 220 130 210 Q169 220 206 207 Q174 230 130 220 Q86 230 54 207Z"/>
+<path d="M37 255 Q85 270 130 258 Q175 270 223 255 Q184 280 130 269 Q76 280 37 255Z"/>
+</g>
+
+<!-- Guirlandes -->
+<g fill="none" stroke="#ffd32a" stroke-width="2.5">
+<path d="M93 89 Q125 110 164 91"/>
+<path d="M75 143 Q130 177 185 143"/>
+<path d="M54 193 Q130 233 206 193"/>
+<path d="M38 243 Q130 284 222 243"/>
+</g>
+
+<!-- Lumières -->
+<g fill="#fff3a3">
+<circle cx="103" cy="96" r="3"/>
+<circle cx="130" cy="104" r="3"/>
+<circle cx="158" cy="96" r="3"/>
+<circle cx="82" cy="150" r="3"/>
+<circle cx="130" cy="166" r="3"/>
+<circle cx="178" cy="150" r="3"/>
+<circle cx="62" cy="204" r="3"/>
+<circle cx="110" cy="218" r="3"/>
+<circle cx="157" cy="218" r="3"/>
+<circle cx="199" cy="204" r="3"/>
+<circle cx="48" cy="250" r="3"/>
+<circle cx="92" cy="267" r="3"/>
+<circle cx="169" cy="267" r="3"/>
+<circle cx="211" cy="250" r="3"/>
+</g>
+
+<!-- Boules de Noël -->
+</g>
+
+<!-- BOULES 3D -->
+<g onclick="toggleBoules()">
+
+<g class="boule-3d">
+<circle cx="108" cy="91" r="8" fill="#e63946"/>
+<circle cx="108" cy="91" r="8" fill="url(#reflet)"/>
+<ellipse cx="105" cy="88" rx="2.5" ry="3" fill="white"/>
+<rect x="104" y="81" width="8" height="4" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="153" cy="96" r="8" fill="#ffc857"/>
+<circle cx="153" cy="96" r="8" fill="url(#reflet)"/>
+<ellipse cx="150" cy="93" rx="2.5" ry="3" fill="white"/>
+<rect x="149" y="86" width="8" height="4" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="87" cy="145" r="10" fill="#368bdb"/>
+<circle cx="87" cy="145" r="10" fill="url(#reflet)"/>
+<ellipse cx="83" cy="141" rx="3" ry="3.5" fill="white"/>
+<rect x="82" y="132" width="9" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="130" cy="136" r="10" fill="#e63946"/>
+<circle cx="130" cy="136" r="10" fill="url(#reflet)"/>
+<ellipse cx="126" cy="132" rx="3" ry="3.5" fill="white"/>
+<rect x="125" y="123" width="10" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="173" cy="149" r="10" fill="#ffc857"/>
+<circle cx="173" cy="149" r="10" fill="url(#reflet)"/>
+<ellipse cx="169" cy="145" rx="3" ry="3.5" fill="white"/>
+<rect x="168" y="136" width="10" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="66" cy="202" r="11" fill="#ffc857"/>
+<circle cx="66" cy="202" r="11" fill="url(#reflet)"/>
+<ellipse cx="62" cy="198" rx="3" ry="4" fill="white"/>
+<rect x="61" y="188" width="10" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="112" cy="198" r="11" fill="#368bdb"/>
+<circle cx="112" cy="198" r="11" fill="url(#reflet)"/>
+<ellipse cx="108" cy="194" rx="3" ry="4" fill="white"/>
+<rect x="107" y="185" width="10" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="158" cy="202" r="11" fill="#e63946"/>
+<circle cx="158" cy="202" r="11" fill="url(#reflet)"/>
+<ellipse cx="154" cy="198" rx="3" ry="4" fill="white"/>
+<rect x="153" y="189" width="10" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="198" cy="199" r="10" fill="#368bdb"/>
+<circle cx="198" cy="199" r="10" fill="url(#reflet)"/>
+<ellipse cx="194" cy="195" rx="3" ry="3.5" fill="white"/>
+<rect x="193" y="186" width="10" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="46" cy="250" r="12" fill="#e63946"/>
+<circle cx="46" cy="250" r="12" fill="url(#reflet)"/>
+<ellipse cx="42" cy="246" rx="3.5" ry="4" fill="white"/>
+<rect x="41" y="237" width="10" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="93" cy="256" r="12" fill="#ffc857"/>
+<circle cx="93" cy="256" r="12" fill="url(#reflet)"/>
+<ellipse cx="89" cy="252" rx="3.5" ry="4" fill="white"/>
+<rect x="88" y="243" width="10" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="164" cy="255" r="12" fill="#368bdb"/>
+<circle cx="164" cy="255" r="12" fill="url(#reflet)"/>
+<ellipse cx="160" cy="251" rx="3.5" ry="4" fill="white"/>
+<rect x="159" y="242" width="10" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+<g class="boule-3d">
+<circle cx="211" cy="248" r="12" fill="#ffc857"/>
+<circle cx="211" cy="248" r="12" fill="url(#reflet)"/>
+<ellipse cx="207" cy="244" rx="3.5" ry="4" fill="white"/>
+<rect x="206" y="235" width="10" height="5" rx="1" fill="#e7c77b"/>
+</g>
+
+</g>
+
+<!-- ÉTOILES DÉCORATIVES -->
+<g fill="#fff0a3">
+<path d="M78 112 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/>
+<path d="M186 112 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z"/>
+<path d="M29 224 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2Z"/>
+<path d="M231 224 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2Z"/>
+</g>
+
+<!-- LOGO -->
+<g id="groupe-etoile" onclick="activerEtoile()">
+<circle class="halo" cx="130" cy="18" r="140" fill="url(#halo)"/>
+
+<g class="etoile-logo">
+<image
+href="https://mverquin-stjo.github.io/snt_test_noel/LOGO_SaintJOSEPH.jpg"
+x="82" y="-12" width="96" height="62"
+preserveAspectRatio="xMidYMid meet"/>
+</g>
+</g>
+
+</svg>
+
+<!-- BOUTONS -->
+<div class="boutons">
+<button onclick="toggleBoules()">✨ Boules</button>
+<button id="btn-etoile" class="btn-secondaire" onclick="activerEtoile()">⭐ Étoile</button>
+<button id="btn-train" class="btn-secondaire actif" onclick="toggleTrain()">🚂 Train en marche</button>
+</div>
+
+<footer>
+Projet SNT • Lycée Saint-Joseph Hazebrouck • 2GT
+</footer>
+</div>
+
+<script>
+/* BOULES */
+function toggleBoules() {
+  document.getElementById('sapin')
+    .classList.toggle('boules-allumees');
+}
+
+/* ÉTOILE */
+let etoileActive = false;
+
+function activerEtoile() {
+  etoileActive = !etoileActive;
+
+  document.getElementById('groupe-etoile')
+    .classList.toggle('mode-etincelant', etoileActive);
+
+  document.getElementById('btn-etoile')
+    .classList.toggle('actif', etoileActive);
+}
+
+/* TRAIN */
+const convoiTrain = ["🚂", "🎅", "🧸", "🎁", "🦌"];
+
+let angleTrain = 0;
+let trainEnMarche = true;
+
+const scene = document.getElementById('scene');
+const wagons = [];
+
+convoiTrain.forEach(symbole => {
+  const wagon = document.createElement('div');
+  wagon.className = 'wagon';
+  wagon.textContent = symbole;
+  scene.appendChild(wagon);
+  wagons.push(wagon);
+});
+
+function animerTrain() {
+  if (trainEnMarche) angleTrain += 0.025;
+
+  wagons.forEach((wagon, i) => {
+    const angle = angleTrain - i * 0.32;
+    const x = Math.cos(angle) * 122;
+    const y = Math.sin(angle) * 22;
+
+    wagon.style.transform =
+      `translate(calc(-50% + ${x}px), ${y}px)`;
+
+    wagon.style.zIndex = Math.sin(angle) > 0 ? 3 : 1;
+    wagon.style.opacity = Math.sin(angle) > 0 ? 1 : 0.55;
+  });
+
+  requestAnimationFrame(animerTrain);
+}
+
+function toggleTrain() {
+  trainEnMarche = !trainEnMarche;
+
+  const bouton = document.getElementById('btn-train');
+  bouton.classList.toggle('actif', trainEnMarche);
+
+  bouton.textContent = trainEnMarche
+    ? "🚂 Train en marche"
+    : "⏸️ Train arrêté";
+}
+
+/* FLOCONS DE DIFFÉRENTES TAILLES */
+function lancerNeige() {
+  const zone = document.getElementById('neige');
+  const symboles = ['❄', '❅', '❆', '✻', '✼'];
+
+  for (let i = 0; i < 55; i++) {
+    const flocon = document.createElement('div');
+
+    flocon.className = 'flocon';
+    flocon.textContent =
+      symboles[Math.floor(Math.random() * symboles.length)];
+
+    flocon.style.left = Math.random() * 100 + 'vw';
+    flocon.style.fontSize = (Math.random() * 19 + 7) + 'px';
+    flocon.style.opacity = Math.random() * 0.6 + 0.4;
+    flocon.style.animationDuration = (Math.random() * 9 + 6) + 's';
+    flocon.style.animationDelay = -(Math.random() * 15) + 's';
+
+    zone.appendChild(flocon);
+  }
+}
+
+lancerNeige();
+animerTrain();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+</svg>
+</div>
