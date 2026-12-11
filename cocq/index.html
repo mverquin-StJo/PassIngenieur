@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ÉTAPE 1 : Mettre le prénom de l'élève -->
+  <title>Vœux de Noël • [Mathias]</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       1. PALETTE DE COULEURS (À PERSONNALISER PAR L'ÉLÈVE EN CSS)
+       ===================================================================== */
+    :root {
+      --fond-haut: #162e38;
+      --fond-bas: #071117;
+      --couleur-titre: #036aa5;
+      
+      /* Couleurs des boules 3D du sapin */
+     /* Couleurs des boules 3D du sapin */
+--boule-1: #416B9C; /* Bleu */
+--boule-2: #F8F9FF; /* Blanc */
+--boule-3: #C0C7D1; /* Argent */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  
+      body {
+      background-image: url('C:/Users/admin/Desktop/mathias/snowy-amsterdam-backiee-HD.png');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+color: #ffffff;
+font-family: 'Poppins', sans-serif;
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 16px;
+overflow-x: hidden;
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Flocons de neige */
+    .flocon {
+      position: fixed;
+      top: -15px;
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      animation: chute linear infinite;
+      z-index: 10;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    }
+    @keyframes chute {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Carte principale */
+    .carte {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 28px;
+      padding: 24px 16px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.5rem;
+      color: var(--couleur-titre);
+      text-shadow: 0 2px 12px rgba(255, 211, 42, 0.35);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: #f1f2f6;
+      line-height: 1.45;
+      margin-bottom: 22px;
+      padding: 0 10px;
+      word-wrap: break-word;
+    }
+
+    /* --- SCÈNE DU SAPIN + TRAIN EN ORBITE 3D --- */
+    .scene-container {
+      position: relative;
+      width: 280px;
+      height: 325px;
+      margin: 0 auto;
+    }
+
+    .sapin-svg {
+      positionS: relative;
+      z-index: 2;
+      width: 260px;
+      height: auto;
+      cursor: pointer;
+      overflow: visible;
+      filter: drop-shadow(0 15px 20px rgba(0,0,0,0.5));
+    }
+
+    /* Voie ferrée ovale au pied du sapin */
+    .rails {
+      position: absolute;
+      bottom: 14px;
+      left: 10px;
+      width: 260px;
+      height: 54px;
+      border: 3px dashed rgba(255, 211, 42, 0.45);
+      border-radius: 50%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Wagons du train */
+    .wagon {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      font-size: 26px;
+      user-select: none;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    /* Boules 3D */
+    .boule-3d {
+      transition: filter 0.3s ease;
+    }
+    .boules-allumees .boule-3d {
+      filter: drop-shadow(0 0 8px #ffffff) brightness(1.3);
+    }
+
+    /* --- GRAND HALO LUMINEUX & LOGO SAINT-JOSEPH --- */
+    .halo-lumiere {
+      transform-origin: 130px 18px;
+      opacity: 0.48;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      animation: respirerHalo 3.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes respirerHalo {
+      from { transform: scale(0.95); opacity: 0.4; }
+      to { transform: scale(1.08); opacity: 0.6; }
+    }
+
+    .mode-etincelant .halo-lumiere {
+      opacity: 0.95;
+      animation: rayonnerFort 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes rayonnerFort {
+      from { transform: scale(1.05); opacity: 0.8; }
+      to { transform: scale(1.25); opacity: 1; }
+    }
+
+    .etoile-groupe { cursor: pointer; }
+    
+    /* Animation douce au repos */
+    .etoile-logo {
+      transform-origin: 130px 20px;
+      animation: scintillerDoux 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes scintillerDoux {
+      from { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 211, 42, 0.6)); }
+      to { transform: scale(1.05); filter: drop-shadow(0 0 16px #ffd32a); }
+    }
+
+    /* Animation active : brille et change de couleurs */
+    .mode-etincelant .etoile-logo {
+      animation: brillerCouleurs 2.2s linear infinite;
+    }
+    @keyframes brillerCouleurs {
+      0%   { transform: scale(1.05); filter: hue-rotate(0deg) brightness(1.2) drop-shadow(0 0 15px #ffd32a); }
+      33%  { transform: scale(1.14); filter: hue-rotate(110deg) brightness(1.35) drop-shadow(0 0 24px #00f2fe); }
+      66%  { transform: scale(1.08); filter: hue-rotate(240deg) brightness(1.35) drop-shadow(0 0 24px #ff758c); }
+      100% { transform: scale(1.05); filter: hue-rotate(360deg) brightness(1.2) drop-shadow(0 0 15px #ffd32a); }
+    }
+
+    /* Boutons */
+    .boutons {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #e55039, #c23616);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: translateY(-2px); }
+    button.btn-secondaire {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    button.actif {
+      background: linear-gradient(135deg, #f7b731, #fa8231);
+      color: #1e272e;
+      font-weight: 700;
+      border: none;
+    }
+    button:focus-visible,
+    .volume input:focus-visible {
+      outline: 2px solid var(--couleur-titre);
+      outline-offset: 3px;
+    }
+
+    /* --- LECTEUR DE MUSIQUE --- */
+    .musique {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .musique[hidden] { display: none; }
+
+    /* Petite note qui danse quand la musique joue */
+    .note {
+      display: inline-block;
+    }
+    .musique-active .note {
+      animation: danserNote 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes danserNote {
+      from { transform: rotate(-12deg) translateY(0); }
+      to   { transform: rotate(12deg) translateY(-2px); }
+    }
+
+    /* Curseur de volume dans le style des boutons */
+    .volume {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+    }
+    .volume input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 130px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+    }
+    .volume input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f7b731, #fa8231);
+      border: none;
+      box-shadow: 0 0 8px rgba(255, 211, 42, 0.6);
+    }
+    .volume input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f7b731, #fa8231);
+      border: none;
+      box-shadow: 0 0 8px rgba(255, 211, 42, 0.6);
+    }
+
+    .musique-info {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.6);
+      min-height: 1em;
+    }
+    .musique-info.erreur { color: #ff9f9f; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .musique-active .note { animation: none; }
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="neige"></div>
+
+  <div class="carte">
+    
+    <!-- 1. VŒUX PERSONNALISÉS -->
+    <h1>Merry Christmas !</h1>
+    <p class="message">
+      <strong>Mathias</strong> wishes you a wonderful holiday season !
+    </p>
+
+    <!-- 2. SCÈNE : SAPIN RÉALISTE + LOGO D'ORIGINE + TRAIN 3D -->
+    <div class="scene-container" id="scene">
+      
+      <div class="rails"></div>
+
+      <svg id="sapin" class="sapin-svg" viewBox="0 0 260 310">
+        <defs>
+          <linearGradient id="brancheBas" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#1e6b43" />
+            <stop offset="50%" stop-color="#11472b" />
+            <stop offset="100%" stop-color="#082918" />
+          </linearGradient>
+          <linearGradient id="brancheMilieu" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#278554" />
+            <stop offset="55%" stop-color="#155735" />
+            <stop offset="100%" stop-color="#0b3620" />
+          </linearGradient>
+          <linearGradient id="brancheHaut" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#32a86b" />
+            <stop offset="60%" stop-color="#1c6e43" />
+            <stop offset="100%" stop-color="#0e4227" />
+          </linearGradient>
+          <radialGradient id="reflet3D" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+            <stop offset="30%" stop-color="#ffffff" stop-opacity="0.15" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.45" />
+          </radialGradient>
+          <linearGradient id="troncBois" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5d4037" />
+            <stop offset="100%" stop-color="#2e1d18" />
+          </linearGradient>
+
+          <!-- HALO RADIAL DOUX ET CHALEUREUX QUI RAYONNE SUR LE SAPIN -->
+          <radialGradient id="haloEtoile" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+            <stop offset="22%" stop-color="#ffd32a" stop-opacity="0.55" />
+            <stop offset="55%" stop-color="#f6b93b" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ffd32a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Ombre portée au sol -->
+        <ellipse cx="130" cy="288" rx="80" ry="11" fill="rgba(0,0,0,0.5)" />
+        <!-- Tronc -->
+        <rect x="115" y="248" width="30" height="40" rx="4" fill="url(#troncBois)" />
+
+        <!-- Branches du sapin (clic = allumer les boules) -->
+        <g onclick="toggleBoules()">
+  <path d="M130 175 L28 256 Q75 270 130 258 Q185 270 232 256 Z" fill="#9B702A" />
+  <path d="M130 125 L42 206 Q85 220 130 208 Q175 220 218 206 Z" fill="#B88B38" />
+  <path d="M130 80 L60 154 Q95 166 130 156 Q165 166 200 154 Z" fill="#DAAC30" />
+  <path d="M130 48 L78 106 Q105 116 130 108 Q155 116 182 106 Z" fill="#E9C875" />
+</g>
+
+          <!-- Guirlande dorée -->
+<path d="M130 175 L28 256 Q75 270 130 258 Q185 270 232 256 Z" fill="#17365D" stroke="#C0C7D1" stroke-width="2" stroke-dasharray="3,4" opacity="0.85" /> />
+<path d="M130 125 L42 206 Q85 220 130 208 Q175 220 218 206 Z" fill="#28527A" stroke="#C0C7D1" stroke-width="2" stroke-dasharray="3,4" opacity="0.85" /> />
+<path d="M130 80 L60 154 Q95 166 130 156 Q165 166 200 154 Z" fill="#416B9C" stroke="#C0C7D1" stroke-width="2" stroke-dasharray="3,4" opacity="0.85" /> />
+<path d="M130 48 L78 106 Q105 116 130 108 Q155 116 182 106 Z" fill="#8FB8D8" stroke="#C0C7D1"" stroke-width="2" stroke-dasharray="3,4" opacity="0.85" /> />
+          <!-- Boules 3D -->
+          <g class="boule-3d"><circle cx="108" cy="90" r="8" fill="var(--boule-1)" /><circle cx="108" cy="90" r="" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="152" cy="94" r="8" fill="var(--boule-2)" /><circle cx="152" cy="94" r="" fill="url(#reflet3D)" /></g>
+          
+          <g class="boule-3d"><circle cx="88" cy="142" r="9.5" fill="var(--boule-3)" /><circle cx="88" cy="142" r="" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="132" cy="138" r="9.5" fill="var(--boule-1)" /><circle cx="132" cy="138" r="" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="172" cy="146" r="9.5" fill="var(--boule-2)" /><circle cx="172" cy="146" r="" fill="url(#reflet3D)" /></g>
+
+          <g class="boule-3d"><circle cx="74" cy="194" r="11" fill="var(--boule-2)" /><circle cx="74" cy="194" r="" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="115" cy="190" r="11" fill="var(--boule-3)" /><circle cx="115" cy="190" r="" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="155" cy="196" r="11" fill="var(--boule-1)" /><circle cx="155" cy="196" r="" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="190" cy="192" r="10" fill="var(--boule-3)" /><circle cx="190" cy="192" r="" fill="url(#reflet3D)" /></g>
+
+          <g class="boule-3d"><circle cx="62" cy="242" r="12" fill="var(--boule-1)" /><circle cx="62" cy="242" r="" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="105" cy="246" r="12" fill="var(--boule-2)" /><circle cx="105" cy="246" r="" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="152" cy="244" r="12" fill="var(--boule-3)" /><circle cx="152" cy="244" r="" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="198" cy="240" r="12" fill="var(--boule-2)" /><circle cx="198" cy="240" r="" fill="url(#reflet3D)" /></g>
+        </g>
+
+        <!-- LOGO D'ORIGINE + GRAND HALO LUMINEUX -->
+        <g id="groupe-etoile" class="etoile-groupe" onclick="activerEtoile()">
+          <!-- Grand halo doux qui rayonne largement sur le sapin -->
+          <circle class="halo-lumiere" cx="130" cy="18" r="140" fill="url(#haloEtoile)" />
+          
+          <!-- Vérifie sur GitHub si ton nouveau fichier détouré finit par .png ou .jpg -->
+          <g class="etoile-logo">
+            <image 
+              href="https://mverquin-stjo.github.io/snt_test_noel/LOGO_SaintJOSEPH.jpg" 
+              x="82" y="-12" width="96" height="62" 
+              preserveAspectRatio="xMidYMid meet" />
+          </g>
+        </g>
+      </svg>
+
+    </div>
+
+    <!-- 3. BOUTONS INTERACTIFS -->
+    <div class="boutons">
+      <button onclick="toggleBoules()">✨ Boules</button>
+      <button id="btn-etoile" class="btn-secondaire" onclick="activerEtoile()">⭐ Étoile</button>
+      <button id="btn-train" class="btn-secondaire actif" onclick="toggleTrain()">🚂 Train en marche</button>
+    </div>
+
+    <!-- 3 bis. LECTEUR DE MUSIQUE (bouton + volume) -->
+    <div class="musique" id="musique-zone" hidden>
+      <button id="btn-musique" class="btn-secondaire" onclick="toggleMusique()" aria-pressed="false">
+        <span class="note">🎵</span> <span id="btn-musique-texte">Musique</span>
+      </button>
+      <label class="volume">
+        <span aria-hidden="true">🔈</span>
+        <input type="range" id="volume" min="0" max="100" value="50" aria-label="Volume de la musique">
+        <span aria-hidden="true">🔊</span>
+      </label>
+      <p class="musique-info" id="musique-info" role="status"></p>
+    </div>
+
+    <!-- 4. SIGNATURE UNIQUE EN BAS -->
+    <footer>Projet SNT • Lycée Saint-Joseph Hazebrouck • 2GT</footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+       2. PERSONNALISATION DU TRAIN THÉMATIQUE (À MODIFIER PAR L'ÉLÈVE)
+       Exemples :
+       - Père Noël : ["🚂", "🎅", "🧸", "🎁", "🦌"]
+       - Super Mario : ["🏎️", "🍄", "⭐", "🪙", "🐢"]
+       - Harry Potter : ["🚂", "⚡", "🦉", "🪄", "🧹"]
+       - Donkey Kong : ["🛒", "🦍", "🍌", "🛢️", "🌴"]
+       ===================================================================== */
+    const convoiTrain = ["🦌", "🦌", "🦌", "🎅","🎄"," "," ", " "," ","❄️", "⛄", "🎄", "⛄", "❄️"]
+    
+    let vitesseTrain = 0.0075; 
+    let trainEnMarche = true;
+    let angleTrain = 0;
+
+    const scene = document.getElementById('scene');
+    const elementsWagons = [];
+
+    convoiTrain.forEach((symbole) => {
+      const div = document.createElement('div');
+      div.className = 'wagon';
+      div.textContent = symbole;
+      scene.appendChild(div);
+      elementsWagons.push(div);
+    });
+
+    function animerTrain() {
+      if (trainEnMarche) {
+        angleTrain += vitesseTrain;
+      }
+
+      elementsWagons.forEach((wagon, index) => {
+        const angleWagon = angleTrain - (index * 0.32);
+        const rayonX = 122;
+        const rayonY = 22;
+        
+        const x = Math.cos(angleWagon) * rayonX;
+        const y = Math.sin(angleWagon) * rayonY;
+
+        wagon.style.transform = `translate(calc(-50% + ${x}px), ${y}px)`;
+
+        if (Math.sin(angleWagon) > 0) {
+          wagon.style.zIndex = 3;
+          wagon.style.opacity = 1;
+          wagon.style.fontSize = "28px";
+        } else {
+          wagon.style.zIndex = 1;
+          wagon.style.opacity = 0.55;
+          wagon.style.fontSize = "21px";
+        }
+      });
+
+      requestAnimationFrame(animerTrain);
+    }
+
+    function toggleTrain() {
+      const bouton = document.getElementById('btn-train');
+      trainEnMarche = !trainEnMarche;
+      bouton.classList.toggle('actif', trainEnMarche);
+      bouton.textContent = trainEnMarche ? "🚂 Train en marche" : "⏸️ Train arrêté";
+    }
+
+    function toggleBoules() {
+      document.getElementById('sapin').classList.toggle('boules-allumees');
+    }
+
+    let etoileActive = false;
+    function activerEtoile() {
+      const groupeEtoile = document.getElementById('groupe-etoile');
+      const bouton = document.getElementById('btn-etoile');
+      etoileActive = !etoileActive;
+      groupeEtoile.classList.toggle('mode-etincelant', etoileActive);
+      bouton.classList.toggle('actif', etoileActive);
+    }
+
+    function lancerNeige() {
+      const zoneNeige = document.getElementById('neige');
+      for (let i = 0; i < 30; i++) {
+        const flocon = document.createElement('div');
+        flocon.className = 'flocon';
+        flocon.textContent = '❄';
+        flocon.style.left = Math.random() * 120 + 'vw';
+        flocon.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        flocon.style.animationDelay = Math.random() * 2 + 's';
+        flocon.style.fontSize = (Math.random() * 25 + 25) + 'px';
+        zoneNeige.appendChild(flocon);
+      }
+    }
+
+    /* =====================================================================
+       3. MUSIQUE DE FOND (À PERSONNALISER PAR L'ÉLÈVE)
+       - Place ton fichier audio (mp3, ogg ou wav) dans le MÊME dossier
+         que cette page, puis écris son nom ci-dessous.
+       - Pour une musique en ligne, mets l'adresse complète (https://...).
+       - Laisse "" (vide) pour ne pas afficher le lecteur.
+       - Utilise une musique libre de droits (ex : pixabay.com/music).
+       ===================================================================== */
+    const MUSIQUE_FICHIER = "musique.mp3";
+    const MUSIQUE_VOLUME  = 0.5;   // de 0 (muet) à 1 (maximum)
+    const MUSIQUE_BOUCLE  = true;  // la musique recommence quand elle se termine
+
+    const zoneMusique  = document.getElementById('musique-zone');
+    const btnMusique   = document.getElementById('btn-musique');
+    const texteMusique = document.getElementById('btn-musique-texte');
+    const infoMusique  = document.getElementById('musique-info');
+    const curseurVol   = document.getElementById('volume');
+
+    let musique = null;
+
+    if (MUSIQUE_FICHIER) {
+      musique = new Audio(MUSIQUE_FICHIER);
+      musique.loop = MUSIQUE_BOUCLE;
+      musique.volume = MUSIQUE_VOLUME;
+      curseurVol.value = Math.round(MUSIQUE_VOLUME * 100);
+      zoneMusique.hidden = false;
+
+      musique.addEventListener('play', () => majBoutonMusique(true));
+      musique.addEventListener('pause', () => majBoutonMusique(false));
+      musique.addEventListener('error', () => {
+        majBoutonMusique(false);
+        infoMusique.textContent = "Fichier audio introuvable : « " + MUSIQUE_FICHIER + " »";
+        infoMusique.classList.add('erreur');
+      });
+    }
+
+    function majBoutonMusique(enLecture) {
+      btnMusique.classList.toggle('actif', enLecture);
+      btnMusique.setAttribute('aria-pressed', enLecture);
+      zoneMusique.classList.toggle('musique-active', enLecture);
+      texteMusique.textContent = enLecture ? "Musique en cours" : "Musique";
+      if (enLecture) {
+        infoMusique.textContent = "";
+        infoMusique.classList.remove('erreur');
+      }
+    }
+
+    /* Le navigateur bloque la lecture automatique : la musique démarre
+       donc au clic sur le bouton. */
+    function toggleMusique() {
+      if (!musique) return;
+      if (musique.paused) {
+        const lecture = musique.play();
+        if (lecture !== undefined) {
+          lecture.catch(() => {
+            infoMusique.textContent = "Impossible de lancer la musique.";
+            infoMusique.classList.add('erreur');
+          });
+        }
+      } else {
+        musique.pause();
+      }
+    }
+
+    curseurVol.addEventListener('input', () => {
+      if (musique) musique.volume = curseurVol.value / 100;
+    });
+
+    lancerNeige();
+    animerTrain();
+  </script>
+</body>
+</html>
