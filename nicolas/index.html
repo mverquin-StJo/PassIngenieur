@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ÉTAPE 1 : Mettre le prénom de l'élève -->
+  <title>Vœux de Noël • Baptiste</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       1. PALETTE DE COULEURS (À PERSONNALISER PAR L'ÉLÈVE EN CSS)
+       ===================================================================== */
+    :root {
+      --fond-haut: #162e38;
+      --fond-bas: #071117;
+      --couleur-titre: #ffd32a;
+
+      /* Couleurs des boules 3D du sapin */
+      --boule-1: #A80202; /* Rouge foncé */
+      --boule-2: #FFFFFF; /* Blanc */
+      --boule-3: #FF0014; /* Rouge vif */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top, var(--fond-haut) 0%, var(--fond-bas) 100%);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       CHEMINÉE DANS LE FOND
+       ===================================================================== */
+    #cheminee {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    #cheminee svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Grande lueur chaude qui éclaire toute la pièce */
+    .lueur-sol {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 70vh;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 100%, rgba(255, 120, 30, 0.30) 0%, rgba(255, 90, 20, 0.10) 45%, transparent 70%);
+      animation: lueurFeu 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes lueurFeu {
+      from { opacity: 0.6; }
+      to   { opacity: 1; }
+    }
+    .lueur { animation: lueurFeu 1.3s ease-in-out infinite alternate; }
+
+    /* Flammes qui dansent */
+    .flamme {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: flammer 0.9s ease-in-out infinite;
+    }
+    @keyframes flammer {
+      0%, 100% { transform: scaleY(1)    scaleX(1)    skewX(0deg); }
+      25%      { transform: scaleY(1.12) scaleX(0.92) skewX(3deg); }
+      50%      { transform: scaleY(0.9)  scaleX(1.06) skewX(-3deg); }
+      75%      { transform: scaleY(1.08) scaleX(0.95) skewX(2deg); }
+    }
+
+    /* Étincelles qui montent */
+    .etincelle {
+      opacity: 0;
+      animation: etincelle 2.4s ease-in infinite;
+    }
+    @keyframes etincelle {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translate(var(--dx), -140px); opacity: 0; }
+    }
+
+    /* Chaussettes qui se balancent */
+    .chaussette {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: balancer 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes balancer {
+      from { transform: rotate(-4deg); }
+      to   { transform: rotate(4deg); }
+    }
+
+    /* Flocons (cœurs) */
+    .flocon {
+      position: fixed;
+      top: -15px;
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      animation: chute linear infinite;
+      z-index: 10;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+    }
+    @keyframes chute {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Carte principale */
+    .carte {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 28px;
+      padding: 24px 16px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    h1 {
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.5rem;
+      color: var(--couleur-titre);
+      text-shadow: 0 2px 12px rgba(255, 211, 42, 0.35);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: #f1f2f6;
+      line-height: 1.45;
+      margin-bottom: 22px;
+      padding: 0 10px;
+      word-wrap: break-word;
+    }
+
+    /* --- SCÈNE DU SAPIN + TRAIN EN ORBITE 3D --- */
+    .scene-container {
+      position: relative;
+      width: 280px;
+      height: 325px;
+      margin: 0 auto;
+    }
+
+    .sapin-svg {
+      position: relative;
+      z-index: 2;
+      width: 260px;
+      height: auto;
+      cursor: pointer;
+      overflow: visible;
+      filter: drop-shadow(0 15px 20px rgba(0,0,0,0.5));
+    }
+
+    /* Voie ferrée ovale au pied du sapin */
+    .rails {
+      position: absolute;
+      bottom: 14px;
+      left: 10px;
+      width: 260px;
+      height: 54px;
+      border: 3px dashed rgba(255, 211, 42, 0.45);
+      border-radius: 50%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Wagons du train */
+    .wagon {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      font-size: 26px;
+      user-select: none;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    /* Boules 3D */
+    .boule-3d {
+      transition: filter 0.3s ease;
+    }
+    .boules-allumees .boule-3d {
+      filter: drop-shadow(0 0 8px #ffffff) brightness(1.3);
+    }
+
+    /* --- GRAND HALO LUMINEUX & LOGO SAINT-JOSEPH --- */
+    .halo-lumiere {
+      transform-origin: 130px 18px;
+      opacity: 0.48;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      animation: clignoter 1s ease-in-out infinite;
+    }
+
+    .mode-etincelant .halo-lumiere {
+      opacity: 0.95;
+      animation: clignoter 0.5s ease-in-out infinite;
+    }
+
+    @keyframes clignoter {
+      0%, 100% { opacity: 0.95; }
+      50%      { opacity: 0.1; }
+    }
+
+    .etoile-groupe { cursor: pointer; }
+
+    /* Animation douce au repos */
+    .etoile-logo {
+      transform-origin: 130px 20px;
+      animation: scintillerDoux 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes scintillerDoux {
+      from { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 211, 42, 0.6)); }
+      to { transform: scale(1.05); filter: drop-shadow(0 0 16px #ffd32a); }
+    }
+
+    /* Animation active : brille et change de couleurs */
+    .mode-etincelant .etoile-logo {
+      animation: brillerCouleurs 2.2s linear infinite;
+    }
+    @keyframes brillerCouleurs {
+      0%   { transform: scale(1.05); filter: hue-rotate(0deg) brightness(1.2) drop-shadow(0 0 15px #ffd32a); }
+      33%  { transform: scale(1.14); filter: hue-rotate(110deg) brightness(1.35) drop-shadow(0 0 24px #00f2fe); }
+      66%  { transform: scale(1.08); filter: hue-rotate(240deg) brightness(1.35) drop-shadow(0 0 24px #ff758c); }
+      100% { transform: scale(1.05); filter: hue-rotate(360deg) brightness(1.2) drop-shadow(0 0 15px #ffd32a); }
+    }
+
+    /* Boutons */
+    .boutons {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #e55039, #c23616);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: translateY(-2px); }
+    button.btn-secondaire {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    button.actif {
+      background: linear-gradient(135deg, #f7b731, #fa8231);
+      color: #1e272e;
+      font-weight: 700;
+      border: none;
+    }
+
+    /* Bouton surprise rouge clignotant */
+    .btn-surprise {
+      background: linear-gradient(135deg, #ff1a1a, #b00000);
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      animation: clignoterBouton 0.8s ease-in-out infinite;
+    }
+    @keyframes clignoterBouton {
+      0%, 100% { opacity: 1;    box-shadow: 0 0 16px #ff0000; }
+      50%      { opacity: 0.35; box-shadow: none; }
+    }
+
+    /* Animation surprise */
+    #surprise {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #surprise canvas {
+      position: absolute;
+      inset: 0;
+    }
+    .gros-coeur {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      font-size: 100px;
+      filter: drop-shadow(0 0 25px #ff1a1a);
+      animation: gonfler 1.7s linear forwards;
+    }
+    @keyframes gonfler {
+      0%   { transform: translate(-50%, -50%) scale(0.2); }
+      15%  { transform: translate(-50%, -50%) scale(0.4); }
+      25%  { transform: translate(-50%, -50%) scale(0.28); }
+      40%  { transform: translate(-50%, -50%) scale(0.55); }
+      50%  { transform: translate(-50%, -50%) scale(0.4); }
+      100% { transform: translate(-50%, -50%) scale(22); }
+    }
+    .particule {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      animation: explose ease-out forwards;
+    }
+    @keyframes explose {
+      0%   { transform: translate(-50%, -50%) scale(0.2) rotate(0deg); opacity: 1; }
+      80%  { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot)); opacity: 0; }
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== CHEMINÉE DANS LE FOND ===== -->
+  <div class="lueur-sol"></div>
+  <div id="cheminee">
+    <!-- Pour décaler la cheminée : xMinYMax = à gauche, xMidYMax = centre, xMaxYMax = à droite -->
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <!-- Briques -->
+        <pattern id="briques" width="40" height="20" patternUnits="userSpaceOnUse">
+          <rect width="40" height="20" fill="#2a100b" />
+          <rect x="1" y="1" width="18" height="8" fill="#6e2f22" />
+          <rect x="21" y="1" width="18" height="8" fill="#63291d" />
+          <rect x="11" y="11" width="18" height="8" fill="#6a2c20" />
+          <rect x="-9" y="11" width="18" height="8" fill="#63291d" />
+          <rect x="31" y="11" width="18" height="8" fill="#63291d" />
+        </pattern>
+        <!-- Ombre sur les bords du mur -->
+        <linearGradient id="ombreMur" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#000" stop-opacity="0.6" />
+          <stop offset="22%" stop-color="#000" stop-opacity="0" />
+          <stop offset="78%" stop-color="#000" stop-opacity="0" />
+          <stop offset="100%" stop-color="#000" stop-opacity="0.6" />
+        </linearGradient>
+        <!-- Pierre autour du foyer -->
+        <linearGradient id="pierre" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4a403d" />
+          <stop offset="100%" stop-color="#2e2624" />
+        </linearGradient>
+        <!-- Lueur sur le mur -->
+        <radialGradient id="lueurMur" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff8c28" stop-opacity="0.45" />
+          <stop offset="50%" stop-color="#ff6414" stop-opacity="0.15" />
+          <stop offset="100%" stop-color="#ff6414" stop-opacity="0" />
+        </radialGradient>
+        <!-- Lueur dans le foyer -->
+        <radialGradient id="lueurInterieure" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff9628" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#ff9628" stop-opacity="0" />
+        </radialGradient>
+        <!-- Forme de l'ouverture du foyer -->
+        <clipPath id="ouverture">
+          <path d="M70 450 V290 Q70 225 200 225 Q330 225 330 290 V450 Z" />
+        </clipPath>
+      </defs>
+
+      <g opacity="0.9">
+        <!-- Sol -->
+        <rect x="-600" y="470" width="1600" height="400" fill="#150b08" opacity="0.85" />
+
+        <!-- Mur de briques (monte jusqu'en haut de l'écran) -->
+        <rect x="40" y="-800" width="320" height="1270" fill="url(#briques)" />
+        <rect x="40" y="-800" width="320" height="1270" fill="url(#ombreMur)" />
+
+        <!-- Tablette (manteau de cheminée) -->
+        <rect x="15" y="165" width="370" height="24" rx="5" fill="#4a2c17" />
+        <rect x="15" y="165" width="370" height="5" rx="2" fill="#6b4226" />
+
+        <!-- Pierre autour du foyer -->
+        <rect x="45" y="189" width="310" height="261" fill="url(#pierre)" />
+
+        <!-- Intérieur noir du foyer -->
+        <path d="M70 450 V290 Q70 225 200 225 Q330 225 330 290 V450 Z" fill="#090403" />
+
+        <!-- Tout ce qui est dans le foyer (coupé aux bords de l'ouverture) -->
+        <g clip-path="url(#ouverture)">
+          <!-- Lueur intérieure -->
+          <ellipse class="lueur" cx="200" cy="410" rx="140" ry="110" fill="url(#lueurInterieure)" />
+
+          <!-- Bûche du fond -->
+          <rect x="115" y="418" width="170" height="26" rx="13" fill="#4a2a14" transform="rotate(-4 200 431)" />
+
+          <!-- Flammes rouges (arrière) -->
+          <g transform="translate(105,438) scale(0.5)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.1s;animation-duration:0.8s" /></g>
+          <g transform="translate(140,438) scale(0.75)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.4s;animation-duration:0.95s" /></g>
+          <g transform="translate(170,438) scale(1)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.2s;animation-duration:0.85s" /></g>
+          <g transform="translate(200,438) scale(1.3)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.6s;animation-duration:1s" /></g>
+          <g transform="translate(230,438) scale(1)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.3s;animation-duration:0.9s" /></g>
+          <g transform="translate(260,438) scale(0.75)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.5s;animation-duration:0.8s" /></g>
+          <g transform="translate(295,438) scale(0.5)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.7s;animation-duration:0.9s" /></g>
+
+          <!-- Flammes orange (milieu) -->
+          <g transform="translate(105,438) scale(0.34)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.3s;animation-duration:0.75s" /></g>
+          <g transform="translate(140,438) scale(0.51)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.1s;animation-duration:0.85s" /></g>
+          <g transform="translate(170,438) scale(0.68)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.5s;animation-duration:0.8s" /></g>
+          <g transform="translate(200,438) scale(0.88)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.2s;animation-duration:0.9s" /></g>
+          <g transform="translate(230,438) scale(0.68)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.6s;animation-duration:0.78s" /></g>
+          <g transform="translate(260,438) scale(0.51)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.4s;animation-duration:0.88s" /></g>
+          <g transform="translate(295,438) scale(0.34)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.2s;animation-duration:0.82s" /></g>
+
+          <!-- Flammes jaunes (cœur du feu) -->
+          <g transform="translate(170,438) scale(0.4)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ffd84a" style="animation-delay:-0.3s;animation-duration:0.7s" /></g>
+          <g transform="translate(200,438) scale(0.55)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ffd84a" style="animation-delay:-0.1s;animation-duration:0.75s" /></g>
+          <g transform="translate(230,438) scale(0.4)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ffd84a" style="animation-delay:-0.5s;animation-duration:0.72s" /></g>
+
+          <!-- Braises -->
+          <ellipse class="lueur" cx="200" cy="446" rx="105" ry="9" fill="#ff6a1a" opacity="0.8" />
+
+          <!-- Bûche de devant -->
+          <rect x="100" y="428" width="200" height="24" rx="12" fill="#5c3519" transform="rotate(3 200 440)" />
+
+          <!-- Étincelles -->
+          <circle class="etincelle" cx="160" cy="400" r="2" fill="#ffd84a" style="--dx:-14px;animation-delay:0.2s" />
+          <circle class="etincelle" cx="175" cy="405" r="1.8" fill="#ffb02e" style="--dx:10px;animation-delay:0.9s;animation-duration:2.8s" />
+          <circle class="etincelle" cx="190" cy="400" r="2.2" fill="#ffd84a" style="--dx:-8px;animation-delay:1.5s" />
+          <circle class="etincelle" cx="205" cy="403" r="1.8" fill="#ffb02e" style="--dx:16px;animation-delay:0.5s;animation-duration:2.6s" />
+          <circle class="etincelle" cx="220" cy="400" r="2" fill="#ffd84a" style="--dx:-18px;animation-delay:1.9s" />
+          <circle class="etincelle" cx="235" cy="405" r="1.6" fill="#ffb02e" style="--dx:12px;animation-delay:1.2s;animation-duration:3s" />
+          <circle class="etincelle" cx="250" cy="400" r="2" fill="#ffd84a" style="--dx:-6px;animation-delay:0.7s" />
+        </g>
+
+        <!-- Pierre de foyer -->
+        <rect x="25" y="450" width="350" height="20" rx="3" fill="#5a4e4a" />
+        <rect x="25" y="450" width="350" height="4" rx="2" fill="#7a6c66" />
+
+        <!-- Bougies sur la tablette -->
+        <rect x="60" y="147" width="6" height="18" fill="#f4efe0" />
+        <g transform="translate(63,147) scale(0.18)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ffd84a" style="animation-duration:0.7s" /></g>
+        <rect x="334" y="147" width="6" height="18" fill="#f4efe0" />
+        <g transform="translate(337,147) scale(0.18)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ffd84a" style="animation-delay:-0.3s;animation-duration:0.75s" /></g>
+
+        <!-- Chaussettes de Noël -->
+        <g transform="translate(110,189)">
+          <g class="chaussette">
+            <path d="M0 3 H14 V34 Q14 40 20 42 Q30 45 28 53 Q26 59 18 57 L4 51 Q0 47 0 41 Z" fill="#d62828" />
+            <rect x="-3" y="-5" width="20" height="9" rx="2" fill="#ffffff" />
+          </g>
+        </g>
+        <g transform="translate(290,189)">
+          <g class="chaussette" style="animation-delay:-1.4s">
+            <path d="M0 3 H14 V34 Q14 40 20 42 Q30 45 28 53 Q26 59 18 57 L4 51 Q0 47 0 41 Z" fill="#2e9d4b" />
+            <rect x="-3" y="-5" width="20" height="9" rx="2" fill="#ffffff" />
+          </g>
+        </g>
+      </g>
+
+      <!-- Grande lueur du feu sur le mur -->
+      <circle class="lueur" cx="200" cy="400" r="330" fill="url(#lueurMur)" />
+    </svg>
+  </div>
+
+  <div id="neige"></div>
+
+  <div class="carte">
+
+    <!-- 1. VŒUX PERSONNALISÉS -->
+    <h1>Joyeux Noël !</h1>
+    <p class="message">
+      <strong>Baptiste</strong> je souhaite de merveilleuses fêtes de fin d'année Papy et Mamie!
+    </p>
+
+    <!-- 2. SCÈNE : SAPIN RÉALISTE + LOGO D'ORIGINE + TRAIN 3D -->
+    <div class="scene-container" id="scene">
+
+      <div class="rails"></div>
+
+      <svg id="sapin" class="sapin-svg" viewBox="0 0 260 310">
+        <defs>
+          <linearGradient id="brancheBas" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#58EB4D" />
+            <stop offset="50%" stop-color="#58EB4D" />
+            <stop offset="100%" stop-color="#58EB4D" />
+          </linearGradient>
+          <linearGradient id="brancheMilieu" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#48EB4D" />
+            <stop offset="55%" stop-color="#48EB4D" />
+            <stop offset="100%" stop-color="#48EB4D" />
+          </linearGradient>
+          <linearGradient id="brancheHaut" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stop-color="#58EB4D" />
+            <stop offset="60%" stop-color="#58EB4D" />
+            <stop offset="100%" stop-color="#58EB4D" />
+          </linearGradient>
+          <radialGradient id="reflet3D" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+            <stop offset="30%" stop-color="#ffffff" stop-opacity="0.15" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.45" />
+          </radialGradient>
+          <linearGradient id="troncBois" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5d4037" />
+            <stop offset="100%" stop-color="#2e1d18" />
+          </linearGradient>
+
+          <!-- HALO RADIAL DOUX ET CHALEUREUX QUI RAYONNE SUR LE SAPIN -->
+          <radialGradient id="haloEtoile" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+            <stop offset="22%" stop-color="#ffd32a" stop-opacity="0.55" />
+            <stop offset="55%" stop-color="#f6b93b" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ffd32a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Ombre portée au sol -->
+        <ellipse cx="130" cy="288" rx="80" ry="11" fill="rgba(0,0,0,0.5)" />
+        <!-- Tronc -->
+        <rect x="115" y="248" width="30" height="40" rx="4" fill="url(#troncBois)" />
+
+        <!-- Branches du sapin (clic = allumer les boules) -->
+        <g onclick="toggleBoules()">
+          <path d="M130 175 L28 256 Q75 270 130 258 Q185 270 232 256 Z" fill="url(#brancheBas)" />
+          <path d="M130 125 L42 206 Q85 220 130 208 Q175 220 218 206 Z" fill="url(#brancheMilieu)" />
+          <path d="M130 80 L60 154 Q95 166 130 156 Q165 166 200 154 Z" fill="url(#brancheHaut)" />
+          <path d="M130 48 L78 106 Q105 116 130 108 Q155 116 182 106 Z" fill="url(#brancheHaut)" />
+
+          <!-- Guirlande dorée -->
+          <path d="M88 95 Q135 112 175 98" fill="none" stroke="#ffd32a" stroke-width="2" stroke-dasharray="3,4" opacity="0.85" />
+          <path d="M65 148 Q130 172 195 150" fill="none" stroke="#ffd32a" stroke-width="2.5" stroke-dasharray="3,4" opacity="0.85" />
+          <path d="M48 200 Q130 228 212 202" fill="none" stroke="#ffd32a" stroke-width="2.5" stroke-dasharray="3,4" opacity="0.85" />
+          <path d="M38 248 Q130 274 222 248" fill="none" stroke="#ffd32a" stroke-width="3" stroke-dasharray="3,4" opacity="0.85" />
+
+          <!-- Boules 3D -->
+          <g class="boule-3d"><circle cx="108" cy="90" r="8" fill="var(--boule-1)" /><circle cx="108" cy="90" r="8" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="152" cy="94" r="8" fill="var(--boule-2)" /><circle cx="152" cy="94" r="8" fill="url(#reflet3D)" /></g>
+
+          <g class="boule-3d"><circle cx="88" cy="142" r="9.5" fill="var(--boule-3)" /><circle cx="88" cy="142" r="9.5" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="132" cy="138" r="9.5" fill="var(--boule-1)" /><circle cx="132" cy="138" r="9.5" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="172" cy="146" r="9.5" fill="var(--boule-2)" /><circle cx="172" cy="146" r="9.5" fill="url(#reflet3D)" /></g>
+
+          <g class="boule-3d"><circle cx="74" cy="194" r="11" fill="var(--boule-2)" /><circle cx="74" cy="194" r="11" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="115" cy="190" r="11" fill="var(--boule-3)" /><circle cx="115" cy="190" r="11" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="155" cy="196" r="11" fill="var(--boule-1)" /><circle cx="155" cy="196" r="11" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="190" cy="192" r="10" fill="var(--boule-3)" /><circle cx="190" cy="192" r="10" fill="url(#reflet3D)" /></g>
+
+          <g class="boule-3d"><circle cx="62" cy="242" r="12" fill="var(--boule-1)" /><circle cx="62" cy="242" r="12" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="105" cy="246" r="12" fill="var(--boule-2)" /><circle cx="105" cy="246" r="12" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="152" cy="244" r="12" fill="var(--boule-3)" /><circle cx="152" cy="244" r="12" fill="url(#reflet3D)" /></g>
+          <g class="boule-3d"><circle cx="198" cy="240" r="12" fill="var(--boule-2)" /><circle cx="198" cy="240" r="12" fill="url(#reflet3D)" /></g>
+        </g>
+
+        <!-- LOGO D'ORIGINE + GRAND HALO LUMINEUX -->
+        <g id="groupe-etoile" class="etoile-groupe" onclick="activerEtoile()">
+          <circle class="halo-lumiere" cx="130" cy="18" r="140" fill="url(#haloEtoile)" />
+
+          <g class="etoile-logo">
+            <image
+              href="https://mverquin-stjo.github.io/snt_test_noel/LOGO_SaintJOSEPH.jpg"
+              x="82" y="-12" width="96" height="62"
+              preserveAspectRatio="xMidYMid meet" />
+          </g>
+        </g>
+      </svg>
+
+    </div>
+
+    <!-- 3. BOUTONS INTERACTIFS -->
+    <div class="boutons">
+      <button onclick="toggleBoules()">✨ Boules</button>
+      <button id="btn-etoile" class="btn-secondaire" onclick="activerEtoile()">⭐ Étoile</button>
+      <button id="btn-train" class="btn-secondaire actif" onclick="toggleTrain()">🚂 Train en marche</button>
+      <button id="btn-musique" class="btn-secondaire" onclick="toggleMusique()">🎵 Musique</button>
+      <button id="btn-surprise" class="btn-surprise" onclick="lancerSurprise()">?</button>
+    </div>
+
+    <!-- 4. SIGNATURE UNIQUE EN BAS -->
+    <footer>Projet SNT • Lycée Saint-Joseph Hazebrouck • 2GT</footer>
+  </div>
+
+  <!-- Lecteur 1 (caché) : Last Christmas remix -> bouton "Musique" -->
+  <iframe id="sc-player" width="100" height="100" allow="autoplay"
+    style="position:absolute; left:-9999px;"
+    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nguyen-trong-hau/last-christmas-remix-merry-christmas-nhac-giang-sinh-remix-moi-nhat-nhac-noel-remix-2025&auto_play=false&visual=false"></iframe>
+
+  <!-- Lecteur 2 (caché) : Vive le vent d'hiver -> animation surprise "?" -->
+  <iframe id="sc-player-surprise" width="100" height="100" allow="autoplay"
+    style="position:absolute; left:-9999px;"
+    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/petitpapanoel/vive-le-vent-dhiver&auto_play=false&visual=false"></iframe>
+
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+
+  <script>
+    /* =====================================================================
+       2. PERSONNALISATION DU TRAIN THÉMATIQUE (À MODIFIER PAR L'ÉLÈVE)
+       ===================================================================== */
+    const convoiTrain = ["❤️", "🧓🏻", "🥾", "👴🏼", "🔘", "❤️", "❤️", "❤️", "❤️", "❤️", "❤️", "❤️", "🧓🏻", "🥾", "👴🏼", "🔘", "❤️", "❤️", "❤️", "❤️"];
+
+    let vitesseTrain = 0.01;
+    let trainEnMarche = true;
+    let angleTrain = 0;
+
+    const scene = document.getElementById('scene');
+    const elementsWagons = [];
+
+    convoiTrain.forEach((symbole) => {
+      const div = document.createElement('div');
+      div.className = 'wagon';
+      div.textContent = symbole;
+      scene.appendChild(div);
+      elementsWagons.push(div);
+    });
+
+    function animerTrain() {
+      if (trainEnMarche) {
+        angleTrain += vitesseTrain;
+      }
+
+      elementsWagons.forEach((wagon, index) => {
+        const angleWagon = angleTrain - (index * 0.32);
+        const rayonX = 122;
+        const rayonY = 22;
+
+        const x = Math.cos(angleWagon) * rayonX;
+        const y = Math.sin(angleWagon) * rayonY;
+
+        wagon.style.transform = `translate(calc(-50% + ${x}px), ${y}px)`;
+
+        if (Math.sin(angleWagon) > 0) {
+          wagon.style.zIndex = 3;
+          wagon.style.opacity = 1;
+          wagon.style.fontSize = "28px";
+        } else {
+          wagon.style.zIndex = 1;
+          wagon.style.opacity = 0.55;
+          wagon.style.fontSize = "21px";
+        }
+      });
+
+      requestAnimationFrame(animerTrain);
+    }
+
+    function toggleTrain() {
+      const bouton = document.getElementById('btn-train');
+      trainEnMarche = !trainEnMarche;
+      bouton.classList.toggle('actif', trainEnMarche);
+      bouton.textContent = trainEnMarche ? "🚂 Train en marche" : "⏸️ Train arrêté";
+    }
+
+    function toggleBoules() {
+      document.getElementById('sapin').classList.toggle('boules-allumees');
+    }
+
+    let etoileActive = false;
+    function activerEtoile() {
+      const groupeEtoile = document.getElementById('groupe-etoile');
+      const bouton = document.getElementById('btn-etoile');
+      etoileActive = !etoileActive;
+      groupeEtoile.classList.toggle('mode-etincelant', etoileActive);
+      bouton.classList.toggle('actif', etoileActive);
+    }
+
+    /* =====================================================================
+       3. MUSIQUES (SoundCloud) : jouent jusqu'à la fin du morceau
+          - Bouton "Musique"  -> Last Christmas remix
+          - Bouton "?"        -> Vive le vent d'hiver
+          Une seule musique à la fois.
+       ===================================================================== */
+    let scWidget;          // Last Christmas remix
+    let scSurprise;        // Vive le vent d'hiver
+    let musiqueEnCours = false;
+
+    function boutonMusiqueOff() {
+      const bouton = document.getElementById('btn-musique');
+      musiqueEnCours = false;
+      bouton.classList.remove('actif');
+      bouton.textContent = "🎵 Musique";
+    }
+
+    function boutonMusiqueOn() {
+      const bouton = document.getElementById('btn-musique');
+      musiqueEnCours = true;
+      bouton.classList.add('actif');
+      bouton.textContent = "🔇 Couper la musique";
+    }
+
+    function arreterMusiques() {
+      if (scWidget) scWidget.pause();
+      if (scSurprise) scSurprise.pause();
+    }
+
+    window.addEventListener('load', () => {
+      scWidget = SC.Widget('sc-player');
+      scSurprise = SC.Widget('sc-player-surprise');
+      // Quand un morceau se termine, le bouton se remet à zéro
+      scWidget.bind(SC.Widget.Events.FINISH, boutonMusiqueOff);
+      scSurprise.bind(SC.Widget.Events.FINISH, boutonMusiqueOff);
+    });
+
+    // Bouton "Musique" : Last Christmas remix
+    function toggleMusique() {
+      if (!scWidget || !scSurprise) return;
+      if (musiqueEnCours) {
+        arreterMusiques();
+        boutonMusiqueOff();
+      } else {
+        scSurprise.pause();
+        scWidget.play();
+        boutonMusiqueOn();
+      }
+    }
+
+    // Bouton "?" : Vive le vent d'hiver
+    function musiqueSurprise() {
+      if (!scWidget || !scSurprise) return;
+      scWidget.pause();
+      scSurprise.setVolume(70);   // un peu plus bas pour entendre les bruitages
+      scSurprise.seekTo(0);
+      scSurprise.play();
+      setTimeout(() => scSurprise.play(), 400);   // 2e tentative de sécurité
+      boutonMusiqueOn();
+    }
+
+    /* =====================================================================
+       4. BRUITAGES (fabriqués par le navigateur, aucun fichier nécessaire)
+       ===================================================================== */
+    let audioCtx;
+
+    function initSons() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function bruitBuffer(duree) {
+      const n = Math.floor(audioCtx.sampleRate * duree);
+      const buf = audioCtx.createBuffer(1, n, audioCtx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      return buf;
+    }
+
+    // Gros "BOUM" d'explosion
+    function sonBoom(volume = 1) {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(140, t);
+      osc.frequency.exponentialRampToValueAtTime(35, t + 0.5);
+      g.gain.setValueAtTime(volume, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.7);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.7);
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = bruitBuffer(0.8);
+      const f = audioCtx.createBiquadFilter();
+      f.type = 'lowpass'; f.frequency.value = 900;
+      const g2 = audioCtx.createGain();
+      g2.gain.setValueAtTime(volume * 0.8, t);
+      g2.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+      src.connect(f).connect(g2).connect(audioCtx.destination);
+      src.start(t);
+    }
+
+    // Crépitements du feu d'artifice
+    function sonCrepitement(volume = 0.3) {
+      if (!audioCtx) return;
+      const t0 = audioCtx.currentTime;
+      for (let i = 0; i < 25; i++) {
+        const t = t0 + Math.random() * 1.2;
+        const src = audioCtx.createBufferSource();
+        src.buffer = bruitBuffer(0.05);
+        const f = audioCtx.createBiquadFilter();
+        f.type = 'highpass'; f.frequency.value = 3000;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(Math.max(0.002, volume * Math.random()), t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+        src.connect(f).connect(g).connect(audioCtx.destination);
+        src.start(t);
+      }
+    }
+
+    // Battement de cœur
+    function sonBattement(delai, volume) {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime + delai;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(80, t);
+      osc.frequency.exponentialRampToValueAtTime(40, t + 0.15);
+      g.gain.setValueAtTime(volume, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.2);
+    }
+
+    // Son qui monte pendant que le cœur gonfle
+    function sonGonfle() {
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(100, t);
+      osc.frequency.exponentialRampToValueAtTime(700, t + 1.7);
+      g.gain.setValueAtTime(0.01, t);
+      g.gain.linearRampToValueAtTime(0.15, t + 1.6);
+      g.gain.linearRampToValueAtTime(0, t + 1.7);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 1.7);
+    }
+
+    /* =====================================================================
+       5. ANIMATION SURPRISE (bouton "?")
+       ===================================================================== */
+    let surpriseEnCours = false;
+
+    function lancerSurprise() {
+      if (surpriseEnCours) return;
+      surpriseEnCours = true;
+
+      musiqueSurprise();
+      initSons();
+      sonGonfle();
+      [0.2, 0.35, 0.7, 0.85, 1.2, 1.35].forEach((d, i) => sonBattement(d, 0.5 + i * 0.1));
+
+      const zone = document.createElement('div');
+      zone.id = 'surprise';
+      document.body.appendChild(zone);
+
+      // 1. Le gros cœur qui gonfle
+      const gros = document.createElement('div');
+      gros.className = 'gros-coeur';
+      gros.textContent = '❤️';
+      zone.appendChild(gros);
+
+      // 2. Explosion + feu d'artifice en même temps
+      setTimeout(() => {
+        gros.remove();
+        sonBoom(1.5);
+        sonCrepitement(0.4);
+        exploserEmojis(zone);
+        feuArtifice(zone);
+      }, 1700);
+
+      // 3. Nettoyage
+      setTimeout(() => {
+        zone.remove();
+        surpriseEnCours = false;
+      }, 8700);
+    }
+
+    function exploserEmojis(zone) {
+      const emojis = ["❤️", "🎄", "🎅", "🎁"];
+      const portee = Math.max(innerWidth, innerHeight) * 0.7;
+      for (let i = 0; i < 90; i++) {
+        const p = document.createElement('div');
+        p.className = 'particule';
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 150 + Math.random() * portee;
+        p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        p.style.setProperty('--rot', (Math.random() * 1440 - 720) + 'deg');
+        p.style.fontSize = (24 + Math.random() * 36) + 'px';
+        p.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+        zone.appendChild(p);
+      }
+    }
+
+    function feuArtifice(zone) {
+      const canvas = document.createElement('canvas');
+      const W = canvas.width = innerWidth;
+      const H = canvas.height = innerHeight;
+      zone.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+
+      const feux = [];
+      const lettres = [];
+      const couleurs = ['#ff4d4d', '#ffd32a', '#4dc3ff', '#7dff7d', '#ff7ad9', '#ffffff'];
+
+      function burst(x, y, n) {
+        if (audioCtx) { sonBoom(0.35); sonCrepitement(0.15); }
+        const c = couleurs[Math.floor(Math.random() * couleurs.length)];
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const v = Math.random() * 6 + 1;
+          feux.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vie: 1, c });
+        }
+      }
+
+      // Texte "Joyeux Noël !" fabriqué avec des points lumineux
+      const tw = Math.min(W * 0.9, 700);
+      const tc = document.createElement('canvas');
+      tc.width = tw;
+      tc.height = tw * 0.3;
+      const tctx = tc.getContext('2d');
+      tctx.fillStyle = '#fff';
+      tctx.textAlign = 'center';
+      tctx.textBaseline = 'middle';
+
+      // La taille des lettres s'ajuste automatiquement pour que tout le texte rentre
+      let taille = tw * 0.17;
+      tctx.font = `bold ${taille}px Poppins, sans-serif`;
+      const largeurTexte = tctx.measureText('Joyeux Noël !').width;
+      if (largeurTexte > tw * 0.95) {
+        taille = taille * (tw * 0.95) / largeurTexte;
+        tctx.font = `bold ${taille}px Poppins, sans-serif`;
+      }
+      tctx.fillText('Joyeux Noël !', tc.width / 2, tc.height / 2);
+
+      const data = tctx.getImageData(0, 0, tc.width, tc.height).data;
+      const pas = Math.max(3, Math.round(tw / 130));
+      for (let y = 0; y < tc.height; y += pas) {
+        for (let x = 0; x < tc.width; x += pas) {
+          if (data[(Math.floor(y) * tc.width + Math.floor(x)) * 4 + 3] > 128) {
+            lettres.push({
+              x: W / 2, y: H / 2,
+              tx: W / 2 - tc.width / 2 + x,
+              ty: H / 2 - tc.height / 2 + y,
+              c: `hsl(${40 + Math.random() * 30}, 100%, 65%)`
+            });
+          }
+        }
+      }
+
+      burst(W / 2, H / 2, 150); // grosse explosion au centre
+      const t0 = performance.now();
+
+      function boucle(now) {
+        if (!document.body.contains(canvas)) return;
+        const t = now - t0;
+
+        // Traînée : on efface doucement
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0,0,0,0.2)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+
+        // Feux d'artifice aléatoires
+        if (t < 4000 && Math.random() < 0.06) {
+          burst(Math.random() * W, Math.random() * H * 0.6, 70);
+        }
+
+        for (let i = feux.length - 1; i >= 0; i--) {
+          const p = feux[i];
+          p.x += p.vx; p.y += p.vy;
+          p.vy += 0.05; p.vx *= 0.985; p.vy *= 0.985;
+          p.vie -= 0.012;
+          if (p.vie <= 0) { feux.splice(i, 1); continue; }
+          ctx.globalAlpha = p.vie;
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Lettres : les points vont se placer pour écrire le texte
+        const alphaTexte = t > 5000 ? Math.max(0, 1 - (t - 5000) / 1500) : 1;
+        lettres.forEach(p => {
+          p.x += (p.tx - p.x) * 0.05;
+          p.y += (p.ty - p.y) * 0.05;
+          ctx.globalAlpha = alphaTexte;
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(boucle);
+      }
+      requestAnimationFrame(boucle);
+    }
+
+    /* =====================================================================
+       6. CŒURS QUI TOMBENT
+       ===================================================================== */
+    function lancerNeige() {
+      const zoneNeige = document.getElementById('neige');
+      for (let i = 0; i < 30; i++) {
+        const flocon = document.createElement('div');
+        flocon.className = 'flocon';
+        flocon.textContent = '❤️';
+        flocon.style.left = Math.random() * 100 + 'vw';
+        flocon.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        flocon.style.animationDelay = Math.random() * 5 + 's';
+        flocon.style.fontSize = (Math.random() * 12 + 12) + 'px';
+        zoneNeige.appendChild(flocon);
+      }
+    }
+
+    /* =====================================================================
+       7. DÉMARRAGE (une seule fois)
+       ===================================================================== */
+    lancerNeige();
+    animerTrain();
+  </script>
+</body>
+</html>
