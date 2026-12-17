@@ -18,9 +18,9 @@
       --couleur-titre: #ffd32a;
       
       /* Couleurs des boules 3D du sapin */
-      --boule-1: #7f00ff; /* Violet */
+      --boule-1: #0088ff; /* Bleu */
       --boule-2: #f6b93b; /* Or */
-      --boule-3: #ff7f00; /* Orange */
+      --boule-3: #ff0000; /* Rouge */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -111,7 +111,7 @@
       bottom: 14px;
       left: 10px;
       width: 260px;
-      height: 54px;
+      height: 45px;
       border: 3px dashed rgba(255, 211, 42, 0.45);
       border-radius: 50%;
       z-index: 1;
@@ -290,10 +290,10 @@
           <path d="M130 48 L78 106 Q105 116 130 108 Q155 116 182 106 Z" fill="url(#brancheHaut)" />
 
           <!-- Guirlande dorée -->
-          <path d="M88 95 Q135 112 175 98" fill="none" stroke="#ffd32a" stroke-width="2" stroke-dasharray="3,4" opacity="0.85" />
-          <path d="M65 148 Q130 172 195 150" fill="none" stroke="#ffd32a" stroke-width="2.5" stroke-dasharray="3,4" opacity="0.85" />
-          <path d="M48 200 Q130 228 212 202" fill="none" stroke="#ffd32a" stroke-width="2.5" stroke-dasharray="3,4" opacity="0.85" />
-          <path d="M38 248 Q130 274 222 248" fill="none" stroke="#ffd32a" stroke-width="3" stroke-dasharray="3,4" opacity="0.85" />
+          <path d="M88 95 Q135 112 175 98" fill="none" stroke="#00ff1a" stroke-width="2" stroke-dasharray="3,4" opacity="0.85" />
+          <path d="M65 148 Q130 172 195 150" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="3,4" opacity="0.85" />
+          <path d="M48 200 Q130 228 212 202" fill="none" stroke="#ff7f00" stroke-width="2.5" stroke-dasharray="3,4" opacity="0.85" />
+          <path d="M38 248 Q130 274 222 248" fill="none" stroke="#a857ff" stroke-width="3" stroke-dasharray="3,4" opacity="0.85" />
 
           <!-- Boules 3D -->
           <g class="boule-3d"><circle cx="108" cy="90" r="8" fill="var(--boule-1)" /><circle cx="108" cy="90" r="8" fill="url(#reflet3D)" /></g>
@@ -401,7 +401,7 @@
       const bouton = document.getElementById('btn-train');
       trainEnMarche = !trainEnMarche;
       bouton.classList.toggle('actif', trainEnMarche);
-      bouton.textContent = trainEnMarche ? "🚂 Train en marche" : "⏸️ Train arrêté";
+      bouton.textContent = trainEnMarche ? "🚂 Train en marche" : "🚂 Train arrêté";
     }
 
     function toggleBoules() {
