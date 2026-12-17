@@ -331,8 +331,11 @@ footer {
 }
 
 @keyframes sautRenne {
-  0% { transform: translateY(0); }
-  45% { transform: translateY(-85px); }
+  0%   { transform: translateY(0); }
+  20%  { transform: translateY(-45px); }
+  45%  { transform: translateY(-90px); }
+  65%  { transform: translateY(-90px); }
+  85%  { transform: translateY(-45px); }
   100% { transform: translateY(0); }
 }
 
@@ -843,7 +846,7 @@ function demarrerJeu() {
 
   scoreNoel = 0;
   positionObstacle = 0;
-  vitesseObstacle = 3;
+  vitesseObstacle = 5;
   tempsObstacle = 0;
   dernierTemps = 0;
   enSaut = false;
@@ -880,7 +883,7 @@ function sauterRenne() {
   setTimeout(() => {
     renne.classList.remove("renne-saute");
     enSaut = false;
-  }, 550);
+ }, 900);
 }
 
 function creerObstacle() {
@@ -914,7 +917,7 @@ function boucleJeu(temps) {
 
   // Création des obstacles
 
-  if (!obstacleActuel && tempsObstacle > 75) {
+  if (!obstacleActuel && tempsObstacle > 110) {
     creerObstacle();
     tempsObstacle = 0;
   }
@@ -964,7 +967,7 @@ function boucleJeu(temps) {
 
       // Augmentation progressive de la difficulté
 
-      vitesseObstacle = Math.min(3 + scoreNoel * 0.15, 8);
+      vitesseObstacle = Math.min(5	  + scoreNoel * 0.08, 4);
 
       if (scoreNoel > recordNoel) {
         recordNoel = scoreNoel;
