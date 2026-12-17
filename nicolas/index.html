@@ -38,6 +38,52 @@
     }
 
     /* =====================================================================
+       MUR DE BRIQUES (fond de toute la page)
+       ===================================================================== */
+    #mur {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 60%, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.65) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Crect width='80' height='40' fill='%23241010'/%3E%3Crect x='2' y='2' width='36' height='16' fill='%2358261b'/%3E%3Crect x='42' y='2' width='36' height='16' fill='%2351211a'/%3E%3Crect x='-18' y='22' width='36' height='16' fill='%2351211a'/%3E%3Crect x='22' y='22' width='36' height='16' fill='%2358261b'/%3E%3Crect x='62' y='22' width='36' height='16' fill='%2351211a'/%3E%3C/svg%3E");
+      background-size: 100% 100%, 80px 40px;
+    }
+
+    /* =====================================================================
+       CHAUSSETTES ACCROCHÉES AU MUR (cliquables : zoom sur le texte)
+       ===================================================================== */
+    #chaussettes {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .chaussette-mur {
+      position: absolute;
+      width: clamp(52px, 5.5vw, 84px);
+      transform-origin: 50% 0;
+      animation: balancer 3s ease-in-out infinite alternate;
+      filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, 0.5));
+      pointer-events: auto;          /* permet de cliquer sur la chaussette */
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+    .chaussette-mur:hover {
+      animation-play-state: paused;
+      filter: drop-shadow(0 0 8px #ffd32a) drop-shadow(3px 5px 4px rgba(0, 0, 0, 0.5));
+    }
+    .chaussette-mur:focus-visible { outline: 2px solid #ffd32a; outline-offset: 4px; border-radius: 8px; }
+    .chaussette-mur svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* =====================================================================
        CHEMINÉE DANS LE FOND
        ===================================================================== */
     #cheminee {
@@ -51,6 +97,14 @@
       height: 100%;
       overflow: visible;
     }
+
+    /* Chaussettes de la cheminée : cliquables */
+    .chaussette-cheminee {
+      pointer-events: all;
+      cursor: pointer;
+    }
+    .chaussette-cheminee:hover .chaussette { animation-play-state: paused; }
+    .chaussette-cheminee:hover { filter: drop-shadow(0 0 3px #ffd32a); }
 
     /* Grande lueur chaude qui éclaire toute la pièce */
     .lueur-sol {
@@ -95,7 +149,7 @@
       100% { transform: translate(var(--dx), -140px); opacity: 0; }
     }
 
-    /* Chaussettes qui se balancent */
+    /* Chaussettes de la cheminée qui se balancent */
     .chaussette {
       transform-box: fill-box;
       transform-origin: 50% 0%;
@@ -106,7 +160,16 @@
       to   { transform: rotate(4deg); }
     }
 
-    /* Flocons (cœurs) */
+    /* Ampoules de la guirlande lumineuse du sapin */
+    .ampoule {
+      animation: ampoule 1.4s ease-in-out infinite;
+    }
+    @keyframes ampoule {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.25; }
+    }
+
+    /* Cœurs qui tombent */
     .flocon {
       position: fixed;
       top: -15px;
@@ -125,7 +188,7 @@
     .carte {
       position: relative;
       z-index: 1;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(10, 10, 20, 0.45);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -296,6 +359,108 @@
       50%      { opacity: 0.35; box-shadow: none; }
     }
 
+    /* =====================================================================
+       LECTEUR : seulement 3 icônes (précédent, pause, suivant)
+       ===================================================================== */
+    .lecteur {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .lecteur[hidden] { display: none; }
+    .lecteur button { min-width: 48px; padding: 8px 14px; font-size: 1rem; }
+
+    /* =====================================================================
+       ZOOM SUR UNE CHAUSSETTE (au clic) : la chaussette + une grande carte
+       avec le message en gros caractères
+       ===================================================================== */
+    #zoom {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      cursor: pointer;
+      animation: fondEntree 0.25s ease forwards;
+    }
+    #zoom[hidden] { display: none; }
+    #zoom.sortie { animation: fondSortie 0.2s ease forwards; }
+
+    .zoom-boite {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-height: 92vh;
+      padding: 0 16px;
+    }
+    .zoom-contenu {
+      width: min(55vw, 230px, 32vh);
+      flex: none;
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+      animation: zoomEntree 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15) forwards;
+    }
+    .zoom-contenu svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* Grande carte avec le message, facile à lire */
+    .zoom-lettre {
+      width: min(92vw, 440px);
+      max-height: 38vh;
+      overflow-y: auto;
+      padding: 16px 20px 18px;
+      border-radius: 8px;
+      background: #fffbea;
+      color: #7a1f1f;
+      text-align: center;
+      font-family: 'Mountains of Christmas', cursive;
+      font-weight: 700;
+      font-size: clamp(1.3rem, 5.2vw, 1.9rem);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      border: 1px solid #d9cfae;
+      animation: lettreEntree 0.45s ease 0.25s both;
+    }
+    .zoom-lettre .de {
+      display: block;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #d9cfae;
+      font-size: 0.62em;
+      color: #a8884a;
+      letter-spacing: 1px;
+    }
+
+    .zoom-aide {
+      position: absolute;
+      bottom: 14px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    @keyframes zoomEntree {
+      from { transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--s, 0.2)); opacity: 0.3; }
+      to   { transform: translate(0, 0) scale(1); opacity: 1; }
+    }
+    @keyframes lettreEntree {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fondEntree { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fondSortie { from { opacity: 1; } to { opacity: 0; } }
+
     /* Animation surprise */
     #surprise {
       position: fixed;
@@ -345,13 +510,15 @@
 </head>
 <body>
 
+  <!-- ===== MUR DE BRIQUES ===== -->
+  <div id="mur"></div>
+
   <!-- ===== CHEMINÉE DANS LE FOND ===== -->
   <div class="lueur-sol"></div>
   <div id="cheminee">
-    <!-- Pour décaler la cheminée : xMinYMax = à gauche, xMidYMax = centre, xMaxYMax = à droite -->
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet">
       <defs>
-        <!-- Briques -->
+        <!-- Briques de la cheminée -->
         <pattern id="briques" width="40" height="20" patternUnits="userSpaceOnUse">
           <rect width="40" height="20" fill="#2a100b" />
           <rect x="1" y="1" width="18" height="8" fill="#6e2f22" />
@@ -360,40 +527,71 @@
           <rect x="-9" y="11" width="18" height="8" fill="#63291d" />
           <rect x="31" y="11" width="18" height="8" fill="#63291d" />
         </pattern>
-        <!-- Ombre sur les bords du mur -->
         <linearGradient id="ombreMur" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stop-color="#000" stop-opacity="0.6" />
           <stop offset="22%" stop-color="#000" stop-opacity="0" />
           <stop offset="78%" stop-color="#000" stop-opacity="0" />
           <stop offset="100%" stop-color="#000" stop-opacity="0.6" />
         </linearGradient>
-        <!-- Pierre autour du foyer -->
         <linearGradient id="pierre" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#4a403d" />
           <stop offset="100%" stop-color="#2e2624" />
         </linearGradient>
-        <!-- Lueur sur le mur -->
         <radialGradient id="lueurMur" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#ff8c28" stop-opacity="0.45" />
           <stop offset="50%" stop-color="#ff6414" stop-opacity="0.15" />
           <stop offset="100%" stop-color="#ff6414" stop-opacity="0" />
         </radialGradient>
-        <!-- Lueur dans le foyer -->
         <radialGradient id="lueurInterieure" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#ff9628" stop-opacity="0.65" />
           <stop offset="100%" stop-color="#ff9628" stop-opacity="0" />
         </radialGradient>
-        <!-- Forme de l'ouverture du foyer -->
         <clipPath id="ouverture">
           <path d="M70 450 V290 Q70 225 200 225 Q330 225 330 290 V450 Z" />
         </clipPath>
+
+        <!-- CADEAU (la couleur se règle avec style="color:...") -->
+        <g id="cadeau">
+          <ellipse cx="20" cy="41" rx="25" ry="3.5" fill="#000" opacity="0.35" />
+          <rect x="1" y="14" width="38" height="26" rx="2" fill="currentColor" />
+          <rect x="1" y="14" width="38" height="26" rx="2" fill="#000" opacity="0.12" />
+          <rect x="-2" y="8" width="44" height="9" rx="2" fill="currentColor" />
+          <rect x="-2" y="8" width="44" height="9" rx="2" fill="#fff" opacity="0.22" />
+          <rect x="17" y="8" width="6" height="32" fill="#ffd32a" />
+          <path d="M20 8 C8 -6 0 2 12 8 Z" fill="#ffd32a" />
+          <path d="M20 8 C32 -6 40 2 28 8 Z" fill="#ffd32a" />
+          <circle cx="20" cy="8" r="3" fill="#e6b800" />
+        </g>
+
+        <!-- FLAMME (réutilisée partout) -->
+        <path id="forme-flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" />
+
+        <!-- FEUILLE DE HOUX + BOUQUET DE HOUX (3 baies rouges) -->
+        <path id="feuille-houx" d="M0 0 L3 -4 L5 -3 L8 -6 L10 -3 L13 -5 L15 -2 L20 0 L15 2 L13 5 L10 3 L8 6 L5 3 L3 4 Z" />
+        <g id="houx">
+          <use href="#feuille-houx" transform="rotate(-30)" fill="#1b6b2e" stroke="#0e3f1b" stroke-width="0.6" />
+          <use href="#feuille-houx" transform="rotate(30)"  fill="#2a8a3e" stroke="#0e3f1b" stroke-width="0.6" />
+          <use href="#feuille-houx" transform="rotate(150)" fill="#2a8a3e" stroke="#0e3f1b" stroke-width="0.6" />
+          <use href="#feuille-houx" transform="rotate(210)" fill="#1b6b2e" stroke="#0e3f1b" stroke-width="0.6" />
+          <use href="#feuille-houx" transform="rotate(270)" fill="#1b6b2e" stroke="#0e3f1b" stroke-width="0.6" />
+          <circle cx="0" cy="-2" r="2.7" fill="#d6202a" />
+          <circle cx="-2.5" cy="1.6" r="2.7" fill="#c21a24" />
+          <circle cx="2.5" cy="1.6" r="2.7" fill="#d6202a" />
+          <circle cx="-0.7" cy="-2.8" r="0.8" fill="#ffffff" opacity="0.7" />
+          <circle cx="-3.2" cy="0.8" r="0.8" fill="#ffffff" opacity="0.7" />
+          <circle cx="1.8" cy="0.8" r="0.8" fill="#ffffff" opacity="0.7" />
+        </g>
+
+        <!-- Tracé de la guirlande verte (réutilisé pour dessiner les branches) -->
+        <path id="trace-guirlande" fill="none" stroke-linecap="round"
+              d="M18 172 Q64 208 110 172 Q200 214 290 172 Q336 208 382 172" />
       </defs>
 
       <g opacity="0.9">
         <!-- Sol -->
         <rect x="-600" y="470" width="1600" height="400" fill="#150b08" opacity="0.85" />
 
-        <!-- Mur de briques (monte jusqu'en haut de l'écran) -->
+        <!-- Mur de briques de la cheminée -->
         <rect x="40" y="-800" width="320" height="1270" fill="url(#briques)" />
         <rect x="40" y="-800" width="320" height="1270" fill="url(#ombreMur)" />
 
@@ -407,36 +605,13 @@
         <!-- Intérieur noir du foyer -->
         <path d="M70 450 V290 Q70 225 200 225 Q330 225 330 290 V450 Z" fill="#090403" />
 
-        <!-- Tout ce qui est dans le foyer (coupé aux bords de l'ouverture) -->
+        <!-- Tout ce qui est dans le foyer -->
         <g clip-path="url(#ouverture)">
-          <!-- Lueur intérieure -->
           <ellipse class="lueur" cx="200" cy="410" rx="140" ry="110" fill="url(#lueurInterieure)" />
-
-          <!-- Bûche du fond -->
           <rect x="115" y="418" width="170" height="26" rx="13" fill="#4a2a14" transform="rotate(-4 200 431)" />
 
-          <!-- Flammes rouges (arrière) -->
-          <g transform="translate(105,438) scale(0.5)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.1s;animation-duration:0.8s" /></g>
-          <g transform="translate(140,438) scale(0.75)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.4s;animation-duration:0.95s" /></g>
-          <g transform="translate(170,438) scale(1)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.2s;animation-duration:0.85s" /></g>
-          <g transform="translate(200,438) scale(1.3)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.6s;animation-duration:1s" /></g>
-          <g transform="translate(230,438) scale(1)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.3s;animation-duration:0.9s" /></g>
-          <g transform="translate(260,438) scale(0.75)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.5s;animation-duration:0.8s" /></g>
-          <g transform="translate(295,438) scale(0.5)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#e0381a" style="animation-delay:-0.7s;animation-duration:0.9s" /></g>
-
-          <!-- Flammes orange (milieu) -->
-          <g transform="translate(105,438) scale(0.34)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.3s;animation-duration:0.75s" /></g>
-          <g transform="translate(140,438) scale(0.51)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.1s;animation-duration:0.85s" /></g>
-          <g transform="translate(170,438) scale(0.68)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.5s;animation-duration:0.8s" /></g>
-          <g transform="translate(200,438) scale(0.88)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.2s;animation-duration:0.9s" /></g>
-          <g transform="translate(230,438) scale(0.68)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.6s;animation-duration:0.78s" /></g>
-          <g transform="translate(260,438) scale(0.51)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.4s;animation-duration:0.88s" /></g>
-          <g transform="translate(295,438) scale(0.34)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ff8c1a" style="animation-delay:-0.2s;animation-duration:0.82s" /></g>
-
-          <!-- Flammes jaunes (cœur du feu) -->
-          <g transform="translate(170,438) scale(0.4)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ffd84a" style="animation-delay:-0.3s;animation-duration:0.7s" /></g>
-          <g transform="translate(200,438) scale(0.55)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ffd84a" style="animation-delay:-0.1s;animation-duration:0.75s" /></g>
-          <g transform="translate(230,438) scale(0.4)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ffd84a" style="animation-delay:-0.5s;animation-duration:0.72s" /></g>
+          <!-- Les flammes sont créées par le JavaScript (rouges, oranges, jaunes) -->
+          <g id="flammes"></g>
 
           <!-- Braises -->
           <ellipse class="lueur" cx="200" cy="446" rx="105" ry="9" fill="#ff6a1a" opacity="0.8" />
@@ -458,31 +633,48 @@
         <rect x="25" y="450" width="350" height="20" rx="3" fill="#5a4e4a" />
         <rect x="25" y="450" width="350" height="4" rx="2" fill="#7a6c66" />
 
+        <!-- ===== CADEAUX AUTOUR DU FEU ===== -->
+        <use href="#cadeau" style="color:#d62828" transform="translate(-70,462) scale(0.8)" />
+        <use href="#cadeau" style="color:#2e9d4b" transform="translate(-45,438) scale(1)" />
+        <use href="#cadeau" style="color:#2a6fdb" transform="translate(-12,458) scale(0.75)" />
+        <use href="#cadeau" style="color:#8e44ad" transform="translate(385,434) scale(1.1)" />
+        <use href="#cadeau" style="color:#d62828" transform="translate(352,456) scale(0.75)" />
+        <use href="#cadeau" style="color:#e08a00" transform="translate(425,458) scale(0.85)" />
+        <use href="#cadeau" style="color:#2e9d4b" transform="translate(140,466) scale(0.7)" />
+        <use href="#cadeau" style="color:#2a6fdb" transform="translate(232,470) scale(0.6)" />
+
         <!-- Bougies sur la tablette -->
         <rect x="60" y="147" width="6" height="18" fill="#f4efe0" />
-        <g transform="translate(63,147) scale(0.18)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ffd84a" style="animation-duration:0.7s" /></g>
+        <g transform="translate(63,147) scale(0.18)"><use href="#forme-flamme" class="flamme" fill="#ffd84a" style="animation-duration:0.7s" /></g>
         <rect x="334" y="147" width="6" height="18" fill="#f4efe0" />
-        <g transform="translate(337,147) scale(0.18)"><path class="flamme" d="M0 0 C-22 -8 -24 -42 0 -90 C24 -42 22 -8 0 0 Z" fill="#ffd84a" style="animation-delay:-0.3s;animation-duration:0.75s" /></g>
+        <g transform="translate(337,147) scale(0.18)"><use href="#forme-flamme" class="flamme" fill="#ffd84a" style="animation-delay:-0.3s;animation-duration:0.75s" /></g>
 
-        <!-- Chaussettes de Noël -->
-        <g transform="translate(110,189)">
-          <g class="chaussette">
-            <path d="M0 3 H14 V34 Q14 40 20 42 Q30 45 28 53 Q26 59 18 57 L4 51 Q0 47 0 41 Z" fill="#d62828" />
-            <rect x="-3" y="-5" width="20" height="9" rx="2" fill="#ffffff" />
-          </g>
+        <!-- ===== GUIRLANDE VERTE AVEC DU HOUX (sur la tablette) ===== -->
+        <g id="guirlande-houx">
+          <use href="#trace-guirlande" stroke="#0f4a22" stroke-width="11" />
+          <use href="#trace-guirlande" stroke="#2e9d4b" stroke-width="7" stroke-dasharray="3 2.5" />
+          <use href="#trace-guirlande" stroke="#6fd37f" stroke-width="2.4" stroke-dasharray="1.5 6" />
+          <!-- bouquets de houx : translate(x,y) = position, scale = taille -->
+          <use href="#houx" transform="translate(18,172) scale(0.9)" />
+          <use href="#houx" transform="translate(64,191) scale(0.8)" />
+          <use href="#houx" transform="translate(110,172) scale(1)" />
+          <use href="#houx" transform="translate(200,194) scale(0.9)" />
+          <use href="#houx" transform="translate(290,172) scale(1)" />
+          <use href="#houx" transform="translate(336,191) scale(0.8)" />
+          <use href="#houx" transform="translate(382,172) scale(0.9)" />
         </g>
-        <g transform="translate(290,189)">
-          <g class="chaussette" style="animation-delay:-1.4s">
-            <path d="M0 3 H14 V34 Q14 40 20 42 Q30 45 28 53 Q26 59 18 57 L4 51 Q0 47 0 41 Z" fill="#2e9d4b" />
-            <rect x="-3" y="-5" width="20" height="9" rx="2" fill="#ffffff" />
-          </g>
-        </g>
+
+        <!-- Chaussettes de la cheminée (créées par le JavaScript : voir CHAUSSETTES_CHEMINEE) -->
+        <g id="chaussettes-cheminee"></g>
       </g>
 
       <!-- Grande lueur du feu sur le mur -->
       <circle class="lueur" cx="200" cy="400" r="330" fill="url(#lueurMur)" />
     </svg>
   </div>
+
+  <!-- ===== CHAUSSETTES DU MUR (créées par le JavaScript : voir CHAUSSETTES_MUR) ===== -->
+  <div id="chaussettes"></div>
 
   <div id="neige"></div>
 
@@ -491,7 +683,7 @@
     <!-- 1. VŒUX PERSONNALISÉS -->
     <h1>Joyeux Noël !</h1>
     <p class="message">
-      <strong>Baptiste</strong> je souhaite de merveilleuses fêtes de fin d'année Papy et Mamie!
+      <strong>Baptiste</strong> vous souhaite de merveilleuses fêtes de fin d'année, Papie et Mamie !
     </p>
 
     <!-- 2. SCÈNE : SAPIN RÉALISTE + LOGO D'ORIGINE + TRAIN 3D -->
@@ -525,8 +717,6 @@
             <stop offset="0%" stop-color="#5d4037" />
             <stop offset="100%" stop-color="#2e1d18" />
           </linearGradient>
-
-          <!-- HALO RADIAL DOUX ET CHALEUREUX QUI RAYONNE SUR LE SAPIN -->
           <radialGradient id="haloEtoile" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
             <stop offset="22%" stop-color="#ffd32a" stop-opacity="0.55" />
@@ -570,6 +760,14 @@
           <g class="boule-3d"><circle cx="105" cy="246" r="12" fill="var(--boule-2)" /><circle cx="105" cy="246" r="12" fill="url(#reflet3D)" /></g>
           <g class="boule-3d"><circle cx="152" cy="244" r="12" fill="var(--boule-3)" /><circle cx="152" cy="244" r="12" fill="url(#reflet3D)" /></g>
           <g class="boule-3d"><circle cx="198" cy="240" r="12" fill="var(--boule-2)" /><circle cx="198" cy="240" r="12" fill="url(#reflet3D)" /></g>
+
+          <!-- GUIRLANDE LUMINEUSE : le fil (une ligne par étage du sapin) -->
+          <path class="fil-lumieres" d="M108 76 Q130 90 152 76"   fill="none" stroke="#0d3b1a" stroke-width="1.3" />
+          <path class="fil-lumieres" d="M96 128 Q130 146 164 128" fill="none" stroke="#0d3b1a" stroke-width="1.3" />
+          <path class="fil-lumieres" d="M84 178 Q130 198 176 178" fill="none" stroke="#0d3b1a" stroke-width="1.3" />
+          <path class="fil-lumieres" d="M72 230 Q130 250 188 230" fill="none" stroke="#0d3b1a" stroke-width="1.3" />
+          <!-- Les ampoules sont créées par le JavaScript -->
+          <g id="lumieres"></g>
         </g>
 
         <!-- LOGO D'ORIGINE + GRAND HALO LUMINEUX -->
@@ -592,23 +790,34 @@
       <button onclick="toggleBoules()">✨ Boules</button>
       <button id="btn-etoile" class="btn-secondaire" onclick="activerEtoile()">⭐ Étoile</button>
       <button id="btn-train" class="btn-secondaire actif" onclick="toggleTrain()">🚂 Train en marche</button>
-      <button id="btn-musique" class="btn-secondaire" onclick="toggleMusique()">🎵 Musique</button>
+      <button id="btn-musique" class="btn-secondaire" onclick="toggleLecteur()">🎵 Musique</button>
       <button id="btn-surprise" class="btn-surprise" onclick="lancerSurprise()">?</button>
+    </div>
+
+    <!-- 3 bis. COMMANDES DE LA MUSIQUE (s'ouvrent avec le bouton Musique) -->
+    <div id="lecteur" class="lecteur" hidden>
+      <button class="btn-secondaire" onclick="pistePrecedente()" aria-label="Titre précédent">⏮</button>
+      <button id="btn-play" onclick="lecturePause()" aria-label="Lecture / pause">▶</button>
+      <button class="btn-secondaire" onclick="pisteSuivante()" aria-label="Titre suivant">⏭</button>
     </div>
 
     <!-- 4. SIGNATURE UNIQUE EN BAS -->
     <footer>Projet SNT • Lycée Saint-Joseph Hazebrouck • 2GT</footer>
   </div>
 
-  <!-- Lecteur 1 (caché) : Last Christmas remix -> bouton "Musique" -->
+  <!-- ===== ZOOM SUR UNE CHAUSSETTE ===== -->
+  <div id="zoom" hidden>
+    <div class="zoom-boite">
+      <div id="zoom-contenu" class="zoom-contenu"></div>
+      <div id="zoom-lettre" class="zoom-lettre"></div>
+    </div>
+    <div class="zoom-aide">Clique n'importe où pour fermer</div>
+  </div>
+
+  <!-- Lecteur SoundCloud (caché) : joue la playlist -->
   <iframe id="sc-player" width="100" height="100" allow="autoplay"
     style="position:absolute; left:-9999px;"
-    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/nguyen-trong-hau/last-christmas-remix-merry-christmas-nhac-giang-sinh-remix-moi-nhat-nhac-noel-remix-2025&auto_play=false&visual=false"></iframe>
-
-  <!-- Lecteur 2 (caché) : Vive le vent d'hiver -> animation surprise "?" -->
-  <iframe id="sc-player-surprise" width="100" height="100" allow="autoplay"
-    style="position:absolute; left:-9999px;"
-    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/petitpapanoel/vive-le-vent-dhiver&auto_play=false&visual=false"></iframe>
+    src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/mariahcarey/all-i-want-for-christmas-is-5&auto_play=false&visual=false"></iframe>
 
   <script src="https://w.soundcloud.com/player/api.js"></script>
 
@@ -683,64 +892,97 @@
     }
 
     /* =====================================================================
-       3. MUSIQUES (SoundCloud) : jouent jusqu'à la fin du morceau
-          - Bouton "Musique"  -> Last Christmas remix
-          - Bouton "?"        -> Vive le vent d'hiver
-          Une seule musique à la fois.
+       3. MUSIQUE (SoundCloud)
+          - Le bouton "Musique" affiche les 3 icônes : précédent, pause, suivant.
+          - Quand un titre se termine, le suivant démarre tout seul.
+          - Après le dernier titre, ça recommence au premier.
+          - Pour ajouter une musique : ajoute une ligne dans "pistes".
        ===================================================================== */
-    let scWidget;          // Last Christmas remix
-    let scSurprise;        // Vive le vent d'hiver
-    let musiqueEnCours = false;
+    const pistes = [
+      { url: "https://soundcloud.com/mariahcarey/all-i-want-for-christmas-is-5", titre: "All I Want for Christmas Is You" },
+      { url: "https://soundcloud.com/petitpapanoel/vive-le-vent-dhiver", titre: "Vive le vent d'hiver" },
+      { url: "https://soundcloud.com/marion-manson/la-reine-des-neiges-je-voudrais-un-bonhomme-de-neige", titre: "Je voudrais un bonhomme de neige" },
+      { url: "https://soundcloud.com/dean-martin-official/let-it-snow-10", titre: "Let It Snow" },
+      { url: "https://soundcloud.com/michaelbuble/michael-bubl-its-beginning-to", titre: "It's Beginning to Look a Lot Like Christmas" },
+      { url: "https://soundcloud.com/bobby-helms-official/jingle-bell-rock-15481114", titre: "Jingle Bell Rock" },
+      { url: "https://soundcloud.com/petitpapanoel/petit-papa-noel", titre: "Petit Papa Noël" },
+      { url: "https://soundcloud.com/parismusicmusic/its-the-most-wonderful-time-2", titre: "It's the Most Wonderful Time of the Year" },
+      { url: "https://soundcloud.com/petitpapanoel/mon-beau-sapin-roi-des-forets", titre: "Mon beau sapin, roi des forêts" },
+      { url: "https://soundcloud.com/nguyen-trong-hau/last-christmas-remix-merry-christmas-nhac-giang-sinh-remix-moi-nhat-nhac-noel-remix-2025", titre: "Last Christmas (remix)" }
+    ];
 
-    function boutonMusiqueOff() {
-      const bouton = document.getElementById('btn-musique');
-      musiqueEnCours = false;
-      bouton.classList.remove('actif');
-      bouton.textContent = "🎵 Musique";
+    let scPlayer = null;
+    let index = -1;            // titre en cours (-1 = aucun)
+    let enLecture = false;
+    let erreursDeSuite = 0;
+    let dernierFin = 0;
+
+    function majBoutons() {
+      document.getElementById('btn-play').textContent = enLecture ? "⏸" : "▶";
+      document.getElementById('btn-musique').classList.toggle('actif', enLecture);
     }
 
-    function boutonMusiqueOn() {
-      const bouton = document.getElementById('btn-musique');
-      musiqueEnCours = true;
-      bouton.classList.add('actif');
-      bouton.textContent = "🔇 Couper la musique";
+    function lierEvenements() {
+      const E = SC.Widget.Events;
+      [E.PLAY, E.PAUSE, E.FINISH, E.ERROR].forEach(ev => scPlayer.unbind(ev));
+      scPlayer.bind(E.PLAY, () => { enLecture = true; erreursDeSuite = 0; majBoutons(); });
+      scPlayer.bind(E.PAUSE, () => { enLecture = false; majBoutons(); });
+      scPlayer.bind(E.FINISH, () => {
+        const maintenant = Date.now();
+        if (maintenant - dernierFin < 1500) return;   // évite un double déclenchement
+        dernierFin = maintenant;
+        enLecture = false;
+        pisteSuivante();
+      });
+      scPlayer.bind(E.ERROR, () => {
+        erreursDeSuite++;
+        if (erreursDeSuite < pistes.length) setTimeout(pisteSuivante, 1200);
+      });
     }
 
-    function arreterMusiques() {
-      if (scWidget) scWidget.pause();
-      if (scSurprise) scSurprise.pause();
+    function jouer(i) {
+      if (!scPlayer) return;
+      index = ((i % pistes.length) + pistes.length) % pistes.length;
+      enLecture = false;
+      majBoutons();
+      scPlayer.load(pistes[index].url, {
+        auto_play: true,
+        visual: false,
+        callback: () => {
+          lierEvenements();
+          scPlayer.play();
+        }
+      });
+    }
+
+    // Après le dernier titre, on retourne au premier
+    function pisteSuivante() { jouer(index + 1); }
+    function pistePrecedente() { jouer(index <= 0 ? pistes.length - 1 : index - 1); }
+
+    function lecturePause() {
+      if (!scPlayer) return;
+      if (index < 0) { jouer(0); return; }
+      scPlayer.toggle();
+    }
+
+    // Bouton "Musique" : ouvre ou ferme les 3 icônes
+    function toggleLecteur() {
+      const lecteur = document.getElementById('lecteur');
+      lecteur.hidden = !lecteur.hidden;
+      if (!lecteur.hidden && index < 0) jouer(0);   // premier clic : démarre le 1er titre
     }
 
     window.addEventListener('load', () => {
-      scWidget = SC.Widget('sc-player');
-      scSurprise = SC.Widget('sc-player-surprise');
-      // Quand un morceau se termine, le bouton se remet à zéro
-      scWidget.bind(SC.Widget.Events.FINISH, boutonMusiqueOff);
-      scSurprise.bind(SC.Widget.Events.FINISH, boutonMusiqueOff);
+      if (typeof SC === 'undefined') return;   // pas de connexion à SoundCloud
+      scPlayer = SC.Widget('sc-player');
+      lierEvenements();
     });
 
-    // Bouton "Musique" : Last Christmas remix
-    function toggleMusique() {
-      if (!scWidget || !scSurprise) return;
-      if (musiqueEnCours) {
-        arreterMusiques();
-        boutonMusiqueOff();
-      } else {
-        scSurprise.pause();
-        scWidget.play();
-        boutonMusiqueOn();
-      }
-    }
-
-    // Bouton "?" : Vive le vent d'hiver
+    // Bouton "?" : lance "Vive le vent d'hiver"
     function musiqueSurprise() {
-      if (!scWidget || !scSurprise) return;
-      scWidget.pause();
-      scSurprise.setVolume(70);   // un peu plus bas pour entendre les bruitages
-      scSurprise.seekTo(0);
-      scSurprise.play();
-      setTimeout(() => scSurprise.play(), 400);   // 2e tentative de sécurité
-      boutonMusiqueOn();
+      if (!scPlayer) return;
+      const i = pistes.findIndex(p => p.url.includes('vive-le-vent'));
+      jouer(i >= 0 ? i : 0);
     }
 
     /* =====================================================================
@@ -1017,8 +1259,256 @@
     }
 
     /* =====================================================================
-       7. DÉMARRAGE (une seule fois)
+       7. LES CHAUSSETTES : CHAQUE CHAUSSETTE A SA PROPRE LIGNE DE CODE
+          Pour en modifier une, change seulement sa ligne :
+            - nom     = mot écrit SUR la chaussette (sur le revers blanc)
+            - papier  = message écrit sur la carte à l'intérieur de la chaussette
+                        (il peut être long : il passe à la ligne tout seul)
+            - couleur = couleur de la chaussette
+            - x, y    = position
+          Les textes ne sont PAS modifiables sur la page web, seulement ici.
+          Au clic sur une chaussette, elle est agrandie et le message s'affiche
+          en gros caractères sur une grande carte.
        ===================================================================== */
+
+    // ---- Chaussettes du MUR : x et y en % de l'écran (5 Mamie + 5 Papie) ----
+    const CHAUSSETTES_MUR = [
+      { nom: "Mamie", papier: "merci pour tout ce que tu fais pour moi je t'aime ", couleur: "#d62828", x: 3,  y: 4  },   // chaussette 1
+      { nom: "Papie", papier: "merci pour tes blagues je t'aime papie ", couleur: "#2e9d4b", x: 13, y: 28 },   // chaussette 2
+      { nom: "Mamie", papier: "mercie de me prendre en vacances tout les ans", couleur: "#e08a00", x: 4,  y: 52 },   // chaussette 3
+      { nom: "Papie", papier: "merci de toujours étres la quand je vais au foot", couleur: "#2a6fdb", x: 14, y: 74 },   // chaussette 4
+      { nom: "Mamie", papier: "merci de me faire sortir en vacances ", couleur: "#2a6fdb", x: 87, y: 4  },   // chaussette 5
+      { nom: "Papie", papier: "merci de m'apprendre la pétanque ", couleur: "#d62828", x: 77, y: 28 },   // chaussette 6
+      { nom: "Mamie", papier: "merci de toujours me faire plaisir", couleur: "#2e9d4b", x: 88, y: 52 },   // chaussette 7
+      { nom: "Papie", papier: "merci pour tout ce que tu m'apprend ", couleur: "#e08a00", x: 76, y: 74 },   // chaussette 8
+      { nom: "Mamie", papier: "mercie d'étre ma mamie", couleur: "#e08a00", x: 24, y: 3  },   // chaussette 9
+      { nom: "Papie", papier: "Bmerci d'étre mon papie", couleur: "#2e9d4b", x: 70, y: 3  }    // chaussette 10
+    ];
+
+    // ---- Chaussettes de la CHEMINÉE : x et y dans le dessin de la cheminée ----
+    const CHAUSSETTES_CHEMINEE = [
+      { nom: "Mamie", papier: "joyeux noel", couleur: "#d62828", x: 110, y: 189 },   // à gauche
+      { nom: "Papie", papier: "joyeux noel", couleur: "#2e9d4b", x: 290, y: 189 }    // à droite
+    ];
+
+    // Évite qu'un texte avec < ou & casse la page
+    function echapper(t) {
+      return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    }
+
+    // Réduit la taille des lettres si le texte est trop long (pour le nom)
+    function tailleTexte(texte, taillePleine, lettresMax) {
+      return (taillePleine * Math.min(1, lettresMax / Math.max(1, String(texte).length))).toFixed(1);
+    }
+
+    // Écrit un message sur plusieurs lignes dans le papier : la taille des
+    // lettres diminue juste ce qu'il faut pour que tout le texte rentre.
+    //   cx, cy = centre du papier   w, h = zone utilisable   tailleMax = taille si le texte est court
+    function papierTexte(texte, cx, cy, w, h, tailleMax) {
+      const mots = String(texte).trim().split(/\s+/).filter(Boolean);
+      if (!mots.length) return "";
+      const plusLong = Math.max(...mots.map(m => m.length));
+
+      let taille = tailleMax;
+      let lignes = [mots.join(" ")];
+      for (; taille >= 1.4; taille -= 0.2) {
+        const maxCar = Math.floor(w / (taille * 0.5));
+        if (maxCar < plusLong) continue;          // un mot ne rentrerait pas : on réduit
+        lignes = [];
+        let ligne = "";
+        mots.forEach(m => {
+          if (!ligne) ligne = m;
+          else if ((ligne + " " + m).length <= maxCar) ligne += " " + m;
+          else { lignes.push(ligne); ligne = m; }
+        });
+        lignes.push(ligne);
+        if (lignes.length * taille * 1.18 <= h) break;   // ça rentre
+      }
+      taille = Math.max(1.4, taille);
+
+      const hauteurLigne = taille * 1.18;
+      const debut = cy - (lignes.length * hauteurLigne) / 2 + hauteurLigne * 0.78;
+      return lignes.map((l, i) =>
+        `<text x="${cx}" y="${(debut + i * hauteurLigne).toFixed(2)}" text-anchor="middle" font-size="${taille.toFixed(1)}"
+               font-weight="700" font-family="'Mountains of Christmas', cursive" fill="#7a1f1f">${echapper(l)}</text>`
+      ).join("");
+    }
+
+    // Dessin d'une chaussette (utilisé sur le mur ET dans le zoom)
+    function svgChaussette(c) {
+      return `
+        <svg viewBox="0 0 68 108" aria-hidden="true">
+          <!-- clou et cordon -->
+          <circle cx="30" cy="3" r="3" fill="#cfcfcf" />
+          <path d="M46 36 Q54 12 30 3" fill="none" stroke="#c9a227" stroke-width="1.6" />
+          <!-- carte qui sort de la chaussette (le message passe à la ligne) -->
+          <g transform="rotate(-6 30 24)">
+            <rect x="13" y="8" width="34" height="32" rx="1.5" fill="#fffbea" stroke="#d9cfae" stroke-width="1" />
+            ${papierTexte(c.papier, 30, 23, 29, 28, 8.4)}
+          </g>
+          <!-- chaussette -->
+          <path d="M12 48 H48 V74 Q48 80 54 83 Q66 89 61 99 Q55 107 42 102 L17 90 Q10 86 12 76 Z" fill="${c.couleur}" />
+          <path d="M12 62 H48" stroke="rgba(255,255,255,0.35)" stroke-width="3" />
+          <rect x="10" y="34" width="40" height="15" rx="4" fill="#ffffff" />
+          <!-- nom écrit sur le revers de la chaussette -->
+          <text x="30" y="45" text-anchor="middle" font-size="${tailleTexte(c.nom, 10.5, 5)}" font-weight="700"
+                font-family="'Mountains of Christmas', cursive" fill="${c.couleur}">${echapper(c.nom)}</text>
+        </svg>`;
+    }
+
+    /* ---------------------------------------------------------------------
+       ZOOM : au clic sur une chaussette, elle grossit au centre de l'écran
+       et son message s'affiche en gros sur une carte
+       --------------------------------------------------------------------- */
+    const zoomEl = document.getElementById('zoom');
+    const zoomContenu = document.getElementById('zoom-contenu');
+    const zoomLettre = document.getElementById('zoom-lettre');
+    let zoomFermeture;
+
+    function ouvrirZoom(c, source) {
+      clearTimeout(zoomFermeture);
+      zoomEl.classList.remove('sortie');
+      zoomContenu.innerHTML = svgChaussette(c);
+      zoomLettre.innerHTML = `<span class="de">💌 ${echapper(c.nom)}</span>${echapper(c.papier.trim())}`;
+      zoomEl.hidden = false;
+
+      // L'animation part de la position de la chaussette cliquée
+      const r = source.getBoundingClientRect();
+      const largeurZoom = zoomContenu.getBoundingClientRect().width || 230;
+      zoomContenu.style.setProperty('--dx', (r.left + r.width / 2 - innerWidth / 2) + 'px');
+      zoomContenu.style.setProperty('--dy', (r.top + r.height / 2 - innerHeight / 2) + 'px');
+      zoomContenu.style.setProperty('--s', Math.max(0.05, r.width / largeurZoom));
+
+      // Relance les animations à chaque ouverture
+      [zoomContenu, zoomLettre].forEach(el => { el.style.animation = 'none'; });
+      void zoomContenu.offsetWidth;
+      [zoomContenu, zoomLettre].forEach(el => { el.style.animation = ''; });
+      zoomLettre.scrollTop = 0;
+    }
+
+    function fermerZoom() {
+      if (zoomEl.hidden) return;
+      zoomEl.classList.add('sortie');
+      zoomFermeture = setTimeout(() => {
+        zoomEl.hidden = true;
+        zoomEl.classList.remove('sortie');
+      }, 200);
+    }
+
+    zoomEl.addEventListener('click', fermerZoom);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerZoom(); });
+
+    // Rend une chaussette cliquable (souris, doigt ou clavier)
+    function rendreCliquable(el, c) {
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', 'Zoomer sur la chaussette de ' + c.nom);
+      el.addEventListener('click', () => ouvrirZoom(c, el));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrirZoom(c, el); }
+      });
+    }
+
+    function creerChaussettes() {
+      // --- Chaussettes du mur ---
+      const zone = document.getElementById('chaussettes');
+      CHAUSSETTES_MUR.forEach((c, i) => {
+        const div = document.createElement('div');
+        div.className = 'chaussette-mur';
+        div.style.left = c.x + '%';
+        div.style.top = c.y + '%';
+        div.style.animationDuration = (2.6 + (i % 3) * 0.5) + 's';
+        div.style.animationDelay = (-i * 0.7) + 's';
+        div.innerHTML = svgChaussette(c);
+        rendreCliquable(div, c);
+        zone.appendChild(div);
+      });
+
+      // --- Chaussettes de la cheminée ---
+      let html = "";
+      CHAUSSETTES_CHEMINEE.forEach((c, i) => {
+        html += `
+          <g class="chaussette-cheminee" transform="translate(${c.x},${c.y})">
+            <g class="chaussette" style="animation-delay:${(-i * 1.4).toFixed(1)}s">
+              <!-- carte qui sort de la chaussette -->
+              <g transform="rotate(-8 7 0)">
+                <rect x="-2" y="-15" width="18" height="17" rx="1" fill="#fffbea" stroke="#d9cfae" stroke-width="0.5" />
+                ${papierTexte(c.papier, 7, -6.5, 15, 14, 4.2)}
+              </g>
+              <!-- chaussette -->
+              <path d="M0 3 H14 V34 Q14 40 20 42 Q30 45 28 53 Q26 59 18 57 L4 51 Q0 47 0 41 Z" fill="${c.couleur}" />
+              <rect x="-3" y="-5" width="20" height="9" rx="2" fill="#ffffff" />
+              <!-- nom écrit sur le revers de la chaussette -->
+              <text x="7" y="1.6" text-anchor="middle" font-size="${tailleTexte(c.nom, 5.4, 5)}" font-weight="700"
+                    font-family="'Mountains of Christmas', cursive" fill="${c.couleur}">${echapper(c.nom)}</text>
+            </g>
+          </g>`;
+      });
+      const groupeCheminee = document.getElementById('chaussettes-cheminee');
+      groupeCheminee.innerHTML = html;
+      groupeCheminee.querySelectorAll('.chaussette-cheminee').forEach((el, i) => {
+        rendreCliquable(el, CHAUSSETTES_CHEMINEE[i]);
+      });
+    }
+
+    /* =====================================================================
+       8. FLAMMES DE LA CHEMINÉE
+          [position x, taille, décalage, durée]
+       ===================================================================== */
+    function creerFlammes() {
+      const groupe = document.getElementById('flammes');
+      const series = [
+        ['#e0381a', [[105, .5, -.1, .8], [140, .75, -.4, .95], [170, 1, -.2, .85], [200, 1.3, -.6, 1], [230, 1, -.3, .9], [260, .75, -.5, .8], [295, .5, -.7, .9]]],
+        ['#ff8c1a', [[105, .34, -.3, .75], [140, .51, -.1, .85], [170, .68, -.5, .8], [200, .88, -.2, .9], [230, .68, -.6, .78], [260, .51, -.4, .88], [295, .34, -.2, .82]]],
+        ['#ffd84a', [[170, .4, -.3, .7], [200, .55, -.1, .75], [230, .4, -.5, .72]]]
+      ];
+      let html = "";
+      series.forEach(([couleur, flammes]) => {
+        flammes.forEach(([x, taille, delai, duree]) => {
+          html += `<g transform="translate(${x},438) scale(${taille})"><use href="#forme-flamme" class="flamme" fill="${couleur}" style="animation-delay:${delai}s;animation-duration:${duree}s" /></g>`;
+        });
+      });
+      groupe.innerHTML = html;
+    }
+
+    /* =====================================================================
+       9. GUIRLANDE LUMINEUSE DU SAPIN
+          Les ampoules sont posées automatiquement le long des fils.
+          - couleurs : couleurs des ampoules
+          - espacement : distance entre deux ampoules (plus petit = plus d'ampoules)
+       ===================================================================== */
+    function creerLumieres() {
+      const groupe = document.getElementById('lumieres');
+      const couleurs = ['#ff3b3b', '#ffd32a', '#3ba7ff', '#ffffff', '#ff7ad9', '#7dff7d'];
+      const espacement = 16;
+      let n = 0;
+      let html = "";
+
+      document.querySelectorAll('#sapin .fil-lumieres').forEach(fil => {
+        const longueur = fil.getTotalLength();
+        const nb = Math.max(3, Math.round(longueur / espacement));
+        for (let i = 0; i <= nb; i++) {
+          const p = fil.getPointAtLength(longueur * i / nb);
+          const c = couleurs[n % couleurs.length];
+          const delai = (-(n % 5) * 0.28).toFixed(2);
+          const duree = (1.1 + (n % 3) * 0.3).toFixed(1);
+          html += `<g class="ampoule" style="animation-delay:${delai}s;animation-duration:${duree}s">
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.5" fill="${c}" opacity="0.35" />
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.8" fill="${c}" />
+            <circle cx="${(p.x - 0.8).toFixed(1)}" cy="${(p.y - 0.8).toFixed(1)}" r="0.9" fill="#ffffff" opacity="0.85" />
+          </g>`;
+          n++;
+        }
+      });
+      groupe.innerHTML = html;
+    }
+
+    /* =====================================================================
+       10. DÉMARRAGE (une seule fois)
+       ===================================================================== */
+    creerFlammes();
+    creerChaussettes();
+    creerLumieres();
     lancerNeige();
     animerTrain();
   </script>
